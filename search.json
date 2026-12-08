@@ -1,0 +1,240 @@
+[
+  {
+    "objectID": "pt/projetos/monitoramento-florestal.html",
+    "href": "pt/projetos/monitoramento-florestal.html",
+    "title": "Monitoramento florestal",
+    "section": "",
+    "text": "Renan Ricardo Silva\n\n  \n\n    Projetos\n\n    Experiência\n\n    Formação\n\n    Cursos\n\n    Contato\n\n    English"
+  },
+  {
+    "objectID": "pt/projetos/monitoramento-florestal.html#o-problema",
+    "href": "pt/projetos/monitoramento-florestal.html#o-problema",
+    "title": "Monitoramento florestal",
+    "section": "O problema",
+    "text": "O problema\nDesde setembro de 2024, o Espírito Santo recebe alertas de desmatamento da plataforma da SCCON, pelo Programa Brasil MAIS. Os alertas são triados pela Central de Monitoramento Florestal do Idaf, estruturada em novembro de 2024, e seguem para fiscalização em campo. Cada etapa fica registrada em uma fonte diferente, e era difícil responder com segurança a pergunta central do grupo de trabalho: o Estado está respondendo aos alertas, e em quanto tempo?"
+  },
+  {
+    "objectID": "pt/projetos/monitoramento-florestal.html#quem-usa",
+    "href": "pt/projetos/monitoramento-florestal.html#quem-usa",
+    "title": "Monitoramento florestal",
+    "section": "Quem usa",
+    "text": "Quem usa\nO GT ES MAIS, que reúne SEAMA, Idaf e outros órgãos. São gestores, não analistas: o painel evita estatística que exija explicação (como mediana) e privilegia contagens, áreas e percentuais simples, com recorte do município para a micro e a macrorregião."
+  },
+  {
+    "objectID": "pt/projetos/monitoramento-florestal.html#as-métricas",
+    "href": "pt/projetos/monitoramento-florestal.html#as-métricas",
+    "title": "Monitoramento florestal",
+    "section": "As métricas",
+    "text": "As métricas\nAntes do primeiro gráfico, defini o que medir.\n\nMétrica principal: percentual da área alertada que recebeu resposta do Estado em até 90 dias. O relógio começa na publicação do alerta. Usei 90 dias como prazo de referência, porque não há prazo oficial.\nTaxa de confirmação com dois denominadores: confirmados sobre alertas emitidos e confirmados sobre alertas fiscalizados. Cada uma responde a uma pergunta diferente, e confundir as duas distorce a leitura do desempenho do algoritmo e das equipes.\nFalso positivo em sentido amplo, como convencionado entre as instituições: inclui erro do algoritmo (pasto lido como floresta) e áreas cujo sinal de vegetação mudou por motivos legais, como colheita de eucalipto ou supressão autorizada.\nMultas e embargos contados pela data de aplicação. Vincular cada autuação ao alerta de origem cabe às equipes de campo, e o painel não força essa ligação."
+  },
+  {
+    "objectID": "pt/projetos/monitoramento-florestal.html#os-dados",
+    "href": "pt/projetos/monitoramento-florestal.html#os-dados",
+    "title": "Monitoramento florestal",
+    "section": "Os dados",
+    "text": "Os dados\n\nRelatório completo da SCCON, com todas as classes de alerta publicadas a partir de fevereiro de 2025.\nPlanilhas de controle da Central de Monitoramento Florestal do Idaf. Quando o Idaf corrigiu o município de um alerta depois da triagem, vale o município do Idaf.\nO funil é cortado na data do último registro da planilha, e o corte aparece no painel."
+  },
+  {
+    "objectID": "pt/projetos/monitoramento-florestal.html#o-que-fica-público-e-o-que-não-fica",
+    "href": "pt/projetos/monitoramento-florestal.html#o-que-fica-público-e-o-que-não-fica",
+    "title": "Monitoramento florestal",
+    "section": "O que fica público e o que não fica",
+    "text": "O que fica público e o que não fica\nO repositório e a versão pública do painel seguem regras de divulgação definidas com antecedência:\n\nsó dados agregados por município, região e estado, nunca o polígono de um alerta;\nnenhuma imagem de satélite do programa, nenhum dado de fiscalização específica e nenhum dado pessoal;\ncontagens muito pequenas em recortes por município aparecem suprimidas, e status em andamento só aparecem por região ou estado;\ncrédito às fontes: Programa Brasil MAIS / RedeMAIS, SCCON e SEAMA."
+  },
+  {
+    "objectID": "pt/projetos/monitoramento-florestal.html#resultado",
+    "href": "pt/projetos/monitoramento-florestal.html#resultado",
+    "title": "Monitoramento florestal",
+    "section": "Resultado",
+    "text": "Resultado\nO painel foi apresentado ao GT ES MAIS em 24 de novembro de 2026 e foi bem recebido pelo grupo."
+  },
+  {
+    "objectID": "pt/projetos/monitoramento-florestal.html#próximos-passos",
+    "href": "pt/projetos/monitoramento-florestal.html#próximos-passos",
+    "title": "Monitoramento florestal",
+    "section": "Próximos passos",
+    "text": "Próximos passos\n\nAtualizar com a nova planilha do Idaf e incorporar outras classes do monitoramento além da floresta.\nPublicar o painel na plataforma de painéis da SEAMA, depois das autorizações da SCCON e do Idaf.\n\nVoltar aos projetos"
+  },
+  {
+    "objectID": "pt/projetos/ar-saude-es.html",
+    "href": "pt/projetos/ar-saude-es.html",
+    "title": "Qualidade do ar e saúde",
+    "section": "",
+    "text": "Renan Ricardo Silva\n\n  \n\n    Projetos\n\n    Experiência\n\n    Formação\n\n    Cursos\n\n    Contato\n\n    English"
+  },
+  {
+    "objectID": "pt/projetos/ar-saude-es.html#a-pergunta",
+    "href": "pt/projetos/ar-saude-es.html#a-pergunta",
+    "title": "Qualidade do ar e saúde",
+    "section": "A pergunta",
+    "text": "A pergunta\nA poluição do ar na Grande Vitória é um tema antigo de debate público, sobretudo pela poeira sedimentável. Medições existem há anos, assim como os registros de internação do SUS, mas raramente são analisados juntos com o cuidado que a pergunta exige: defasagens entre exposição e internação, sazonalidade, efeito do clima e diferenças entre municípios."
+  },
+  {
+    "objectID": "pt/projetos/ar-saude-es.html#escopo",
+    "href": "pt/projetos/ar-saude-es.html#escopo",
+    "title": "Qualidade do ar e saúde",
+    "section": "Escopo",
+    "text": "Escopo\n\nDados de qualidade do ar das redes do IEMA: a Rede Automática de Monitoramento da Qualidade do Ar (RAMQAr) e a rede de monitoramento de partículas sedimentáveis, nas versões oficial mensal e automática horária.\nDados de saúde do SUS (DATASUS), com internações por doenças respiratórias.\nRecorte inicial: os municípios da Grande Vitória."
+  },
+  {
+    "objectID": "pt/projetos/ar-saude-es.html#etapas",
+    "href": "pt/projetos/ar-saude-es.html#etapas",
+    "title": "Qualidade do ar e saúde",
+    "section": "Etapas",
+    "text": "Etapas\n\nEngenharia de dados: coleta, padronização e um banco relacional no mesmo padrão do chuva-es.\nAnálise exploratória das séries de poluentes e internações.\nModelagem estatística da associação entre exposição e internações, controlando clima e sazonalidade.\n\nVoltar aos projetos"
+  },
+  {
+    "objectID": "pt/gestao-publica.html",
+    "href": "pt/gestao-publica.html",
+    "title": "Na gestão pública",
+    "section": "",
+    "text": "Renan Ricardo Silva\n\n  \n\n    Projetos\n\n    Experiência\n\n    Formação\n\n    Cursos\n\n    Contato\n\n    English\n\n  \n\n\n\n\n\n\n\nDesde 2023, sou o gerente de Gestão e Qualidade Ambiental da Secretaria de Estado de Meio Ambiente e Recursos Hídricos do Espírito Santo (SEAMA-ES). A página inicial traz os destaques. Aqui estão todas as entregas do ciclo 2023–2026, organizadas por frente de trabalho, com o contexto de cada uma.\n\n\nMonitoramento por satélite\n\nAdesão ao Programa Brasil MAIS. Fui o responsável pela adesão do Espírito Santo ao programa, do Ministério da Justiça e Segurança Pública e operacionalizado pela Polícia Federal. Com ela, o estado passou a ter acesso a imagens diárias de satélites de alta resolução espacial de todo o território.\nPlataforma ES MAIS. Gestão do contrato com a SCCON, empresa responsável pela plataforma que transforma as imagens do Brasil MAIS em alertas diários de alteração da cobertura do solo: desmatamento, queimadas, construções em áreas irregulares e inundações.\nGT ES MAIS. Coordenação do grupo de trabalho que operacionaliza o programa no estado, reunindo órgãos de governo, autarquias, instituições e municípios. Para o grupo, construí o painel de monitoramento florestal, que acompanha a resposta do Estado aos alertas.\nAcompanhamento do CICC – Floresta.\n\n\n\nQualidade do ar\n\nDecreto 6.076-R/2025. Coordenação da redação do decreto que regulamenta a Política Estadual de Qualidade do Ar.\nPoeira sedimentável. Implantação da rede de monitoramento automático da poeira sedimentável na Grande Vitória.\nNovo Plano Estadual de Qualidade do Ar (PEQAr). Início da construção do plano, incluindo o estudo técnico preliminar da contratação.\n\n\n\nResíduos siderúrgicos\n\nEscórias siderúrgicas. Coordenação do Grupo de Trabalho Interinstitucional sobre Escórias Siderúrgicas, com representantes de órgãos e autarquias de governo, do Ministério Público e de empresas do setor, para elaborar uma nova política estadual para o tema.\n\n\n\nDados ambientais\n\nBanco de dados ambientais do Espírito Santo. Construção de um banco de dados ambientais, com pipelines e painéis em Python, SQL e Power BI para as frentes acima. O primeiro módulo é o de chuva.\n\n\n\nÁgua\n\nEstudo técnico preliminar e termo de referência para aquisição de drone aquático.\nGestão do apoio financeiro ao projeto Diagnóstico das Águas Interiores do Estado do Espírito Santo.\nAcompanhamento do GT Balneabilidade, sobre a qualidade da água das praias de Vitória.\n\n\n\nColegiados\n\nParticipação no GT de Pagamento por Serviços Ambientais (PSA) e no grupo de reestruturação do Prevines.\n\n\nVoltar à página inicial"
+  },
+  {
+    "objectID": "en/index.html",
+    "href": "en/index.html",
+    "title": "Renan Ricardo Silva",
+    "section": "",
+    "text": "Renan Ricardo Silva\n\n  \n\n    Projects\n\n    Experience\n\n    Education\n\n    Courses\n\n    Contact\n\n    Português"
+  },
+  {
+    "objectID": "en/index.html#projects",
+    "href": "en/index.html#projects",
+    "title": "Renan Ricardo Silva",
+    "section": "Projects",
+    "text": "Projects\nDetailed case studies are in Portuguese for now.\n\n\nEvolving\n\nRainfall in Espírito Santo\nA database, pipeline and dashboard with 2006–2026 rainfall from INMET weather stations, by municipality, micro-region and macro-region, compared with each location’s climatology.\nPython, PostgreSQL/PostGIS, QGIS and Power BI\nCase study (PT) Repository\n\n\n\n\nIn use by the ES MAIS working group\n\nForest monitoring\nA dashboard that follows satellite deforestation alerts from detection to the state’s response: screening, field inspection, fines and embargoes, by municipality and region.\nPython and Power BI, with data from SCCON (Brasil MAIS program) and Idaf\nCase study (PT) Repository\n\n\n\nIn progress\n\nAir quality and health\nLinks air quality measurements from the state environmental agency (IEMA) with respiratory hospital admissions from Brazil’s public health system (SUS) in Greater Vitória, starting with data engineering and moving on to statistical analysis.\nPython and SQL, with IEMA and DATASUS data\nProject scope (PT) Repository"
+  },
+  {
+    "objectID": "en/index.html#experience",
+    "href": "en/index.html#experience",
+    "title": "Renan Ricardo Silva",
+    "section": "Experience",
+    "text": "Experience\n\nHead of Environmental Management and Quality\nEspírito Santo State Department of Environment and Water Resources (SEAMA-ES), Vitória, Brazil. 2023 to present.\n\nResponsible for the state’s accession to the Brasil MAIS Program, run by the Ministry of Justice and Public Security and operated by the Federal Police. Through it, the state gained access to daily high-resolution satellite imagery of its entire territory.\nManagement of the contract with the company that runs the ES MAIS Platform, through which the state receives daily alerts of land cover change caused by deforestation, fires, construction in irregular areas or floods. The alerts are generated from Brasil MAIS imagery.\nCoordination of the ES MAIS working group, which runs the Brasil MAIS Program in Espírito Santo with a wide range of government departments, agencies, institutions and municipalities.\nCoordination of the drafting of Decree 6.076-R/2025, which regulates the State Air Quality Policy, and deployment of the automatic settleable dust monitoring network in Greater Vitória.\nCoordination of the Inter-institutional Working Group on Steel Slag, with representatives from government departments and agencies, the Public Prosecutor’s Office and companies in the sector. The group’s goal is to draft a new state policy on the subject.\nResponsible for building an environmental database, along with pipelines and dashboards in Python, SQL and Power BI for each of these areas.\n\nSee all public-sector work, by area (in Portuguese)\n\n\nTrainee, Innovation Division\nEspírito Santo Research and Innovation Foundation (FAPES). May 2022 to June 2023.\nClimate change, process mapping and standardisation, and a dashboard on the foundation’s research funding.\n\n\nTraining Analyst\nACT Digital, for Mercedes-Benz, Campinas, Brazil. March 2021 to May 2022.\nManaged training for the truck and bus dealership network, with targets for each dealership and automated progress reports.\n\n\nGeoprocessing Intern\nEmbrapa (Brazilian Agricultural Research Corporation), Campinas, Brazil. August 2019 to March 2021.\nAmazon Fund project: ArcGIS maps of the Amazon region for the company’s scientific publications and assessment of soil erodibility."
+  },
+  {
+    "objectID": "en/index.html#education",
+    "href": "en/index.html#education",
+    "title": "Renan Ricardo Silva",
+    "section": "Education",
+    "text": "Education\n\nTechnology Degree in Databases\nSENAC University Centre. In progress.\n\n\nMBA in Data Science and Big Data Analytics\nFaculdade Metropolitana. In progress.\n\n\nMBA in Internet of Things and Big Data\nFaculdade Metropolitana. 2023.\n\n\nAgronomic Engineering\nUniversity of São Paulo (USP). 2019."
+  },
+  {
+    "objectID": "en/index.html#courses",
+    "href": "en/index.html#courses",
+    "title": "Renan Ricardo Silva",
+    "section": "Courses",
+    "text": "Courses\n\n\nData Engineering (Engenharia de Dados), Ada / Santander Coders. 324 h, December 2023.\nData Governance (Governança de Dados), Enap, Brazil’s National School of Public Administration. March 2024.\nProfessional Agilist (Agilista Profissional), MindMaster Treinamentos. December 2023.\nBack-End Track, Oracle Next Education, Alura. October 2023.\nBusiness Agility Track, Alura. September 2023."
+  },
+  {
+    "objectID": "en/index.html#contact",
+    "href": "en/index.html#contact",
+    "title": "Renan Ricardo Silva",
+    "section": "Contact",
+    "text": "Contact\nOpen to data opportunities, remote or on-site.\n\n   Email\n   LinkedIn\n   GitHub"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Renan Ricardo Silva",
+    "section": "",
+    "text": "Renan Ricardo Silva\n\n  \n    \n    \n    \n  \n\n  Engenharia, gestão e análise de dados ambientais no Espírito Santo\n  Environmental data engineering, management and analysis in Espírito Santo, Brazil\n\n  \n    \n      Português\n      Ver projetos e trajetória\n    \n    \n      English\n      See projects and background"
+  },
+  {
+    "objectID": "pt/index.html",
+    "href": "pt/index.html",
+    "title": "Renan Ricardo Silva",
+    "section": "",
+    "text": "Renan Ricardo Silva\n\n  \n\n    Projetos\n\n    Experiência\n\n    Formação\n\n    Cursos\n\n    Contato\n\n    English"
+  },
+  {
+    "objectID": "pt/index.html#projetos",
+    "href": "pt/index.html#projetos",
+    "title": "Renan Ricardo Silva",
+    "section": "Projetos",
+    "text": "Projetos\n\n\nEm evolução\n\nChuva no Espírito Santo\nBanco de dados, pipeline e painel com a chuva de 2006 a 2026 nas estações do INMET, por município, microrregião e macrorregião, comparada com a climatologia de cada lugar.\nPython, PostgreSQL/PostGIS, QGIS e Power BI\nEstudo de caso Repositório\n\n\n\n\nEm uso pelo GT ES MAIS\n\nMonitoramento florestal\nPainel que acompanha os alertas de desmatamento por satélite desde a detecção até a resposta do Estado: triagem, fiscalização, multas e embargos, por município e região.\nPython e Power BI, com dados da SCCON (Programa Brasil MAIS) e do Idaf\nEstudo de caso Repositório\n\n\n\nEm construção\n\nQualidade do ar e saúde\nCruza as medições das redes de qualidade do ar do IEMA com internações respiratórias do SUS na Grande Vitória, começando pela engenharia de dados e seguindo para a análise estatística.\nPython e SQL, com dados do IEMA e do DATASUS\nEscopo do projeto Repositório"
+  },
+  {
+    "objectID": "pt/index.html#experiencia",
+    "href": "pt/index.html#experiencia",
+    "title": "Renan Ricardo Silva",
+    "section": "Experiência",
+    "text": "Experiência\n\nGerente de Gestão e Qualidade Ambiental\nSecretaria de Estado de Meio Ambiente e Recursos Hídricos (SEAMA-ES), Vitória (ES). 2023 até hoje.\n\nResponsável pela adesão do estado ao Programa Brasil MAIS, do Ministério da Justiça e Segurança Pública e operacionalizado pela Polícia Federal. Com a adesão, o estado passa a ter acesso a imagens diárias de satélites de alta resolução espacial de todo o território.\nGestão do contrato da empresa responsável pela Plataforma ES MAIS, pela qual o estado recebe alertas diários de alterações da cobertura do solo, seja por desmatamento, queimadas, construções em áreas irregulares ou inundações. Os alertas são gerados a partir das imagens do Brasil MAIS.\nCoordenação do GT ES MAIS, responsável pela operacionalização do Programa Brasil MAIS no Espírito Santo, com diversos órgãos de governo, autarquias, instituições e municípios.\nCoordenação da redação do Decreto 6.076-R/2025, que regulamenta a Política Estadual de Qualidade do Ar, e implantação da rede automática de poeira sedimentável na Grande Vitória.\nCoordenação do Grupo de Trabalho Interinstitucional sobre Escórias Siderúrgicas, com representantes de diversos órgãos e autarquias de governo, do Ministério Público e de empresas do setor. O objetivo do grupo é a elaboração de uma nova política para o tema.\nResponsável pela construção de um banco de dados ambientais, bem como de pipelines e painéis em Python, SQL e Power BI para cada uma dessas frentes.\n\nVer todas as entregas na gestão pública, por frente de trabalho\n\n\nTrainee, Gerência de Inovação\nFundação de Amparo à Pesquisa e Inovação do Espírito Santo (FAPES). Maio de 2022 a junho de 2023.\nMudanças climáticas, organização e sistematização de processos e painel sobre os financiamentos da fundação.\n\n\nAnalista de Treinamento\nACT Digital, a serviço da Mercedes-Benz, Campinas (SP). Março de 2021 a maio de 2022.\nGestão dos treinamentos da rede de concessionárias de caminhões e ônibus, com planos de metas por concessionária e relatórios automatizados de evolução.\n\n\nEstagiário em Geoprocessamento\nEmbrapa, Campinas (SP). Agosto de 2019 a março de 2021.\nProjeto do Fundo Amazônia: mapas da região amazônica no ArcGIS para a produção científica da empresa e determinação da erodibilidade dos solos."
+  },
+  {
+    "objectID": "pt/index.html#formacao",
+    "href": "pt/index.html#formacao",
+    "title": "Renan Ricardo Silva",
+    "section": "Formação",
+    "text": "Formação\n\nTecnologia em Banco de Dados\nCentro Universitário SENAC. Em andamento.\n\n\nMBA em Ciência de Dados e Big Data Analytics\nFaculdade Metropolitana. Em andamento.\n\n\nMBA em Internet das Coisas e Big Data\nFaculdade Metropolitana. 2023.\n\n\nEngenharia Agronômica\nUniversidade de São Paulo (USP). 2019."
+  },
+  {
+    "objectID": "pt/index.html#cursos",
+    "href": "pt/index.html#cursos",
+    "title": "Renan Ricardo Silva",
+    "section": "Cursos",
+    "text": "Cursos\n\n\nEngenharia de Dados, Ada / Santander Coders. 324 h, dezembro de 2023.\nGovernança de Dados, Enap. Março de 2024.\nAgilista Profissional, MindMaster Treinamentos. Dezembro de 2023.\nFormação Back-End Oracle Next Education, Alura. Outubro de 2023.\nFormação Business Agility, Alura. Setembro de 2023."
+  },
+  {
+    "objectID": "pt/index.html#contato",
+    "href": "pt/index.html#contato",
+    "title": "Renan Ricardo Silva",
+    "section": "Contato",
+    "text": "Contato\nAberto a oportunidades em dados, remoto ou presencialmente.\n\n   E-mail\n   LinkedIn\n   GitHub"
+  },
+  {
+    "objectID": "pt/projetos/chuva-es.html",
+    "href": "pt/projetos/chuva-es.html",
+    "title": "Chuva no Espírito Santo",
+    "section": "",
+    "text": "Renan Ricardo Silva\n\n  \n\n    Projetos\n\n    Experiência\n\n    Formação\n\n    Cursos\n\n    Contato\n\n    English"
+  },
+  {
+    "objectID": "pt/projetos/chuva-es.html#o-problema",
+    "href": "pt/projetos/chuva-es.html#o-problema",
+    "title": "Chuva no Espírito Santo",
+    "section": "O problema",
+    "text": "O problema\nA SEAMA precisa responder perguntas simples com rapidez: este ano está mais seco que o normal na região norte? Onde a chuva ficou abaixo da média nos últimos meses? Os dados existem, mas o INMET os publica em planilhas anuais, uma por estação, com falhas, horário em UTC e nenhum recorte regional. Cada pergunta virava uma tarefa manual em Excel.\nO projeto tem dois públicos. A gestão usa os dados para decidir sobre seca, chuva extrema e adaptação às mudanças climáticas. A sociedade, que inclui pesquisadores, jornalistas e a população, ganha acesso aberto à série histórica."
+  },
+  {
+    "objectID": "pt/projetos/chuva-es.html#os-dados",
+    "href": "pt/projetos/chuva-es.html#os-dados",
+    "title": "Chuva no Espírito Santo",
+    "section": "Os dados",
+    "text": "Os dados\n\nDados históricos das estações automáticas do INMET, de 2006 a outubro de 2026.\nMalha municipal do IBGE (2025), para os limites dos municípios.\nLei Estadual 9.768/2011, alterada pela Lei 11.174/2020, que define as micro e macrorregiões de planejamento do estado."
+  },
+  {
+    "objectID": "pt/projetos/chuva-es.html#arquitetura",
+    "href": "pt/projetos/chuva-es.html#arquitetura",
+    "title": "Chuva no Espírito Santo",
+    "section": "Arquitetura",
+    "text": "Arquitetura\n\n\n\n\n\n\nflowchart LR\n  A[Planilhas do INMET&lt;br/&gt;por estação e ano] --&gt; B[ETL em Python&lt;br/&gt;limpeza e padronização]\n  C[Malha do IBGE&lt;br/&gt;e leis estaduais] --&gt; D\n  B --&gt; D[(PostgreSQL + PostGIS&lt;br/&gt;esquema estrela)]\n  D --&gt; E[Views SQL&lt;br/&gt;climatologia e anomalias]\n  E --&gt; F[Painel Power BI]\n  D --&gt; G[Mapas no QGIS]\n\n\n\n\n\n\nO banco ambiental_es segue um esquema estrela. A tabela fato f_medicao guarda as medições horárias em UTC, com falhas registradas como nulas e não como zero. As dimensões cobrem estações, variáveis, municípios, micro e macrorregiões e fontes de dados. O banco foi pensado como o primeiro módulo de um banco de dados ambientais do Espírito Santo, para receber depois temperatura, qualidade do ar e outras fontes.\nSeis views SQL alimentam o painel: chuva mensal, climatologia por estação e por região, anomalias, anomalias regionais e um controle de qualidade que compara cada estação com as vizinhas."
+  },
+  {
+    "objectID": "pt/projetos/chuva-es.html#decisões-que-moldaram-o-projeto",
+    "href": "pt/projetos/chuva-es.html#decisões-que-moldaram-o-projeto",
+    "title": "Chuva no Espírito Santo",
+    "section": "Decisões que moldaram o projeto",
+    "text": "Decisões que moldaram o projeto\nCada decisão importante está registrada como um ADR (Architecture Decision Record) no repositório, com as alternativas descartadas.\n\nChuva agregada pelo dia civil. A medição chega em UTC; somar pelo dia local evita que a chuva da noite caia no dia errado.\nClimatologia só com pelo menos 5 anos válidos por estação, e anos com menos de 12 meses válidos sinalizados. Com cerca de 20 anos de dados automáticos, o painel mostra anomalias, mas não afirma tendências, que exigiriam 30 anos ou mais.\nMapa por região, e não superfície interpolada. A rede é esparsa: a macrorregião Central Sul não tem estação em operação, e uma interpolação simples ignoraria o relevo da serra. O painel mostra essa lacuna em vez de escondê-la.\nAcesso pelo portal e não pela API. A API do INMET exige um acordo de cooperação técnica. Por isso a atualização diária automática ficou suspensa, e o histórico vem do portal.\n\n\n\n\n\n\n\nNotaUm exemplo de validação\n\n\n\nAo dissolver os municípios em regiões com ST_Union, a microrregião Metropolitana apareceu com 73 partes e um ponto a mais de 1.000 km da costa: as ilhas de Trindade e Martim Vaz, que pertencem a Vitória. O recorte na view ficou com critério objetivo (só partes a oeste de 39° W), e a área total do mapa foi conferida com a oficial do IBGE: 46.074,4 km²."
+  },
+  {
+    "objectID": "pt/projetos/chuva-es.html#resultado",
+    "href": "pt/projetos/chuva-es.html#resultado",
+    "title": "Chuva no Espírito Santo",
+    "section": "Resultado",
+    "text": "Resultado\n\nBanco montado e reproduzível: a carga completa leva de 4 a 5 minutos, e a receita de reconstrução está documentada e testada.\nPainel em Power BI com as duas primeiras páginas prontas: chuva do ano escolhido contra a climatologia, por localidade e região.\nMapas no QGIS conectados direto ao PostGIS, em construção: a rede de estações, a chuva média e a anomalia de um ano por microrregião."
+  },
+  {
+    "objectID": "pt/projetos/chuva-es.html#como-o-projeto-foi-conduzido",
+    "href": "pt/projetos/chuva-es.html#como-o-projeto-foi-conduzido",
+    "title": "Chuva no Espírito Santo",
+    "section": "Como o projeto foi conduzido",
+    "text": "Como o projeto foi conduzido\nTrabalho em sprints semanais com quadro Kanban, estimativas por planning poker, issues e pull requests no GitHub, mesmo sendo uma equipe de uma pessoa. Cada sprint termina com revisão e retrospectiva."
+  },
+  {
+    "objectID": "pt/projetos/chuva-es.html#limitações-e-próximos-passos",
+    "href": "pt/projetos/chuva-es.html#limitações-e-próximos-passos",
+    "title": "Chuva no Espírito Santo",
+    "section": "Limitações e próximos passos",
+    "text": "Limitações e próximos passos\n\nA rede do INMET é pequena para um estado com o relevo do Espírito Santo. Incorporar estimativas de chuva por satélite e outras redes é o caminho natural.\nA validação cruzada dos métodos de preenchimento de falhas está em andamento.\nA atualização automática depende do acesso à API do INMET.\n\nVoltar aos projetos"
+  }
+]
