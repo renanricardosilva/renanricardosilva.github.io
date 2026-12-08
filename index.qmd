@@ -1,0 +1,35 @@
+---
+pagetitle: "Renan Ricardo Silva, dados ambientais"
+description: "Engenharia, gestão e análise de dados ambientais no Espírito Santo. Environmental data engineering, management and analysis in Espírito Santo, Brazil."
+body-classes: entrada
+page-layout: custom
+---
+
+```{=html}
+<main class="entrada-conteudo">
+  <!-- Troque assets/foto.jpg pela sua foto (quadrada, cerca de 800 x 800 px) -->
+  <img class="foto" src="assets/foto.jpg" alt="Foto de Renan Ricardo Silva" width="176" height="176">
+
+  <h1>Renan Ricardo Silva</h1>
+
+  <ul class="icones" aria-label="Contato">
+    <li><a href="mailto:rrsilva.agro@gmail.com" aria-label="E-mail" title="E-mail"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a></li>
+    <li><a href="https://www.linkedin.com/in/renanricardosilva/" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+    <li><a href="https://github.com/renanricardosilva" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+  </ul>
+
+  <p class="linha" lang="pt">Engenharia, gestão e análise de dados ambientais no Espírito Santo</p>
+  <p class="linha linha-en" lang="en">Environmental data engineering, management and analysis in Espírito Santo, Brazil</p>
+
+  <nav class="escolha" aria-label="Idioma / Language">
+    <a href="pt/" lang="pt">
+      <strong>Português</strong>
+      <span>Ver projetos e trajetória</span>
+    </a>
+    <a href="en/" lang="en">
+      <strong>English</strong>
+      <span>See projects and background</span>
+    </a>
+  </nav>
+</main>
+```

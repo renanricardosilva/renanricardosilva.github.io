@@ -1,0 +1,55 @@
+---
+title: "Na gestão pública"
+pagetitle: "Na gestão pública, Renan Ricardo Silva"
+body-classes: pagina-justificada
+description: "Entregas na Gerência de Gestão e Qualidade Ambiental da SEAMA-ES, 2023–2026, por frente de trabalho."
+---
+
+Desde 2023, sou o gerente de Gestão e Qualidade Ambiental da Secretaria de Estado de Meio Ambiente e Recursos Hídricos do Espírito Santo (SEAMA-ES). A página inicial traz os destaques. Aqui estão todas as entregas do ciclo 2023–2026, organizadas por frente de trabalho, com o contexto de cada uma.
+
+<!-- TODO: para cada entrega, se puder, acrescente um resultado concreto: o que passou a existir, quem usa, quantos municípios, hectares ou estações. -->
+
+::: {.frente}
+### Monitoramento por satélite
+
+- **Adesão ao Programa Brasil MAIS.** Fui o responsável pela adesão do Espírito Santo ao programa, do Ministério da Justiça e Segurança Pública e operacionalizado pela Polícia Federal. Com ela, o estado passou a ter acesso a imagens diárias de satélites de alta resolução espacial de todo o território.
+- **Plataforma ES MAIS.** Gestão do contrato com a SCCON, empresa responsável pela plataforma que transforma as imagens do Brasil MAIS em alertas diários de alteração da cobertura do solo: desmatamento, queimadas, construções em áreas irregulares e inundações.
+- **GT ES MAIS.** Coordenação do grupo de trabalho que operacionaliza o programa no estado, reunindo órgãos de governo, autarquias, instituições e municípios. Para o grupo, construí o [painel de monitoramento florestal](projetos/monitoramento-florestal.qmd), que acompanha a resposta do Estado aos alertas.
+- Acompanhamento do CICC – Floresta.
+:::
+
+::: {.frente}
+### Qualidade do ar
+
+- **Decreto 6.076-R/2025.** Coordenação da redação do decreto que regulamenta a Política Estadual de Qualidade do Ar.
+- **Poeira sedimentável.** Implantação da rede de monitoramento automático da poeira sedimentável na Grande Vitória.
+- **Novo Plano Estadual de Qualidade do Ar (PEQAr).** Início da construção do plano, incluindo o estudo técnico preliminar da contratação.
+:::
+
+::: {.frente}
+### Resíduos siderúrgicos
+
+- **Escórias siderúrgicas.** Coordenação do Grupo de Trabalho Interinstitucional sobre Escórias Siderúrgicas, com representantes de órgãos e autarquias de governo, do Ministério Público e de empresas do setor, para elaborar uma nova política estadual para o tema.
+:::
+
+::: {.frente}
+### Dados ambientais
+
+- **Banco de dados ambientais do Espírito Santo.** Construção de um banco de dados ambientais, com pipelines e painéis em Python, SQL e Power BI para as frentes acima. O primeiro módulo é o de [chuva](projetos/chuva-es.qmd).
+:::
+
+::: {.frente}
+### Água
+
+- Estudo técnico preliminar e termo de referência para aquisição de drone aquático.
+- Gestão do apoio financeiro ao projeto Diagnóstico das Águas Interiores do Estado do Espírito Santo.
+- Acompanhamento do GT Balneabilidade, sobre a qualidade da água das praias de Vitória.
+:::
+
+::: {.frente}
+### Colegiados
+
+- Participação no GT de Pagamento por Serviços Ambientais (PSA) e no grupo de reestruturação do Prevines.
+:::
+
+[Voltar à página inicial](index.qmd#experiencia)

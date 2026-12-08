@@ -1,0 +1,154 @@
+---
+pagetitle: "Renan Ricardo Silva, dados ambientais"
+description: "Engenharia, gestão e análise de dados ambientais no Espírito Santo: chuva, ar e floresta em dados para a gestão pública."
+---
+
+::: {.abertura #resumo}
+[Chuva, ar e floresta do Espírito Santo em dados que servem a quem decide.]{.tese}
+
+::: {.apresentacao}
+Sou engenheiro agrônomo formado pela USP e atualmente curso tecnologia em banco de dados pelo SENAC. Desde 2023 sou o responsável pela Gerência de Gestão e Qualidade Ambiental da SEAMA-ES. Lá, modelo e construo banco de dados, engenho pipelines e crio painéis gerenciais utilizando como stack Python, SQL, Power BI e QGIS, respondendo pelo monitoramento florestal, qualidade do ar, resíduos siderúrgicos, clima e enfrentamento à desastres ambientais.
+
+Mas, para além do lado profissional, sou um paulista que se apaixonou por Vitória-ES e mora aqui desde meados de 2022. Apaixonado por esportes, pelo mar, pela natureza, pelo rock'n roll, por esse país e pela minha família! Ah! Claro, pelos meus dois gatos que me acompanham na minha jornada <3
+:::
+
+```{=html}
+<ul class="icones icones-esquerda" aria-label="Contato">
+  <li><a href="mailto:rrsilva.agro@gmail.com" aria-label="E-mail" title="E-mail"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a></li>
+  <li><a href="https://www.linkedin.com/in/renanricardosilva/" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+  <li><a href="https://github.com/renanricardosilva" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+</ul>
+```
+:::
+
+## Projetos {#projetos}
+
+::: {.projeto .chuva}
+[![](../assets/projetos/chuva-es.png){.capa fig-alt="Captura do painel de chuva do Espírito Santo"}](projetos/chuva-es.qmd)
+
+[Em evolução]{.situacao}
+
+### [Chuva no Espírito Santo](projetos/chuva-es.qmd)
+
+Banco de dados, pipeline e painel com a chuva de 2006 a 2026 nas estações do INMET, por município, microrregião e macrorregião, comparada com a climatologia de cada lugar.
+
+[Python, PostgreSQL/PostGIS, QGIS e Power BI]{.ferramentas}
+
+[[Estudo de caso](projetos/chuva-es.qmd) [Repositório](https://github.com/renanricardosilva/chuva-es)]{.links}
+:::
+
+::: {.projeto .floresta}
+[![](../assets/projetos/monitoramento-florestal.png){.capa fig-alt="Captura do painel de monitoramento florestal"}](projetos/monitoramento-florestal.qmd)
+
+[Em uso pelo GT ES MAIS]{.situacao}
+
+### [Monitoramento florestal](projetos/monitoramento-florestal.qmd)
+
+Painel que acompanha os alertas de desmatamento por satélite desde a detecção até a resposta do Estado: triagem, fiscalização, multas e embargos, por município e região.
+
+[Python e Power BI, com dados da SCCON (Programa Brasil MAIS) e do Idaf]{.ferramentas}
+
+[[Estudo de caso](projetos/monitoramento-florestal.qmd) [Repositório](https://github.com/renanricardosilva/monitoramento-florestal-es)]{.links}
+:::
+
+::: {.projeto .ar}
+[Em construção]{.situacao}
+
+### [Qualidade do ar e saúde](projetos/ar-saude-es.qmd)
+
+Cruza as medições das redes de qualidade do ar do IEMA com internações respiratórias do SUS na Grande Vitória, começando pela engenharia de dados e seguindo para a análise estatística.
+
+[Python e SQL, com dados do IEMA e do DATASUS]{.ferramentas}
+
+[[Escopo do projeto](projetos/ar-saude-es.qmd) [Repositório](https://github.com/renanricardosilva/ar-saude-es)]{.links}
+:::
+
+## Experiência {#experiencia}
+
+::: {.cargo}
+### Gerente de Gestão e Qualidade Ambiental
+
+[Secretaria de Estado de Meio Ambiente e Recursos Hídricos (SEAMA-ES), Vitória (ES). 2023 até hoje.]{.onde}
+
+- Responsável pela adesão do estado ao Programa Brasil MAIS, do Ministério da Justiça e Segurança Pública e operacionalizado pela Polícia Federal. Com a adesão, o estado passa a ter acesso a imagens diárias de satélites de alta resolução espacial de todo o território.
+- Gestão do contrato da empresa responsável pela Plataforma ES MAIS, pela qual o estado recebe alertas diários de alterações da cobertura do solo, seja por desmatamento, queimadas, construções em áreas irregulares ou inundações. Os alertas são gerados a partir das imagens do Brasil MAIS.
+- Coordenação do GT ES MAIS, responsável pela operacionalização do Programa Brasil MAIS no Espírito Santo, com diversos órgãos de governo, autarquias, instituições e municípios.
+- Coordenação da redação do Decreto 6.076-R/2025, que regulamenta a Política Estadual de Qualidade do Ar, e implantação da rede automática de poeira sedimentável na Grande Vitória.
+- Coordenação do Grupo de Trabalho Interinstitucional sobre Escórias Siderúrgicas, com representantes de diversos órgãos e autarquias de governo, do Ministério Público e de empresas do setor. O objetivo do grupo é a elaboração de uma nova política para o tema.
+- Responsável pela construção de um banco de dados ambientais, bem como de pipelines e painéis em Python, SQL e Power BI para cada uma dessas frentes.
+
+[Ver todas as entregas na gestão pública, por frente de trabalho](gestao-publica.qmd)
+:::
+
+::: {.cargo}
+### Trainee, Gerência de Inovação
+
+[Fundação de Amparo à Pesquisa e Inovação do Espírito Santo (FAPES). Maio de 2022 a junho de 2023.]{.onde}
+
+Mudanças climáticas, organização e sistematização de processos e painel sobre os financiamentos da fundação.
+:::
+
+::: {.cargo}
+### Analista de Treinamento
+
+[ACT Digital, a serviço da Mercedes-Benz, Campinas (SP). Março de 2021 a maio de 2022.]{.onde}
+
+Gestão dos treinamentos da rede de concessionárias de caminhões e ônibus, com planos de metas por concessionária e relatórios automatizados de evolução.
+:::
+
+::: {.cargo}
+### Estagiário em Geoprocessamento
+
+[Embrapa, Campinas (SP). Agosto de 2019 a março de 2021.]{.onde}
+
+Projeto do Fundo Amazônia: mapas da região amazônica no ArcGIS para a produção científica da empresa e determinação da erodibilidade dos solos.
+:::
+
+## Formação {#formacao}
+
+::: {.cargo}
+### Tecnologia em Banco de Dados
+
+[Centro Universitário SENAC. Em andamento.]{.onde}
+:::
+
+::: {.cargo}
+### MBA em Ciência de Dados e Big Data Analytics
+
+[Faculdade Metropolitana. Em andamento.]{.onde}
+:::
+
+::: {.cargo}
+### MBA em Internet das Coisas e Big Data
+
+[Faculdade Metropolitana. 2023.]{.onde}
+:::
+
+::: {.cargo}
+### Engenharia Agronômica
+
+[Universidade de São Paulo (USP). 2019.]{.onde}
+
+:::
+
+## Cursos {#cursos}
+
+::: {.cursos}
+- **Engenharia de Dados**, Ada / Santander Coders. 324 h, dezembro de 2023.
+- **Governança de Dados**, Enap. Março de 2024.
+- **Agilista Profissional**, MindMaster Treinamentos. Dezembro de 2023.
+- **Formação Back-End Oracle Next Education**, Alura. Outubro de 2023.
+- **Formação Business Agility**, Alura. Setembro de 2023.
+:::
+
+## Contato {#contato}
+
+Aberto a oportunidades em dados, remoto ou presencialmente.
+
+```{=html}
+<ul class="icones icones-esquerda icones-com-texto" aria-label="Contato">
+  <li><a href="mailto:rrsilva.agro@gmail.com"><i class="bi bi-envelope-fill" aria-hidden="true"></i> E-mail</a></li>
+  <li><a href="https://www.linkedin.com/in/renanricardosilva/"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+  <li><a href="https://github.com/renanricardosilva"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a></li>
+</ul>
+```

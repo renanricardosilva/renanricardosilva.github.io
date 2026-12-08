@@ -1,0 +1,5 @@
+lang: pt
+format:
+  html:
+    include-before-body: ../_partes/cabecalho-pt.html
+    include-after-body: ../_partes/rodape-pt.html

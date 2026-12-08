@@ -1,0 +1,82 @@
+---
+pagetitle: "Chuva no Espírito Santo, estudo de caso"
+description: "Banco PostGIS, pipeline e painel com 20 anos de chuva das estações do INMET no Espírito Santo."
+---
+
+::: {.cabecalho-caso .chuva}
+# Chuva no Espírito Santo
+
+[Um banco de dados ambientais do estado, começando pela chuva: 20 anos de medições horárias do INMET organizadas por município, microrregião e macrorregião, e um painel que compara cada ano com a climatologia do lugar.]{.resumo}
+
+[[Repositório no GitHub](https://github.com/renanricardosilva/chuva-es) <!-- TODO: link do painel publicado quando a plataforma de painéis estiver no ar -->]{.links}
+:::
+
+::: {.ficha}
+<dl><dt>3.578.640</dt><dd>medições horárias no banco</dd></dl>
+<dl><dt>2006–2026</dt><dd>período coberto, até out/2026</dd></dl>
+<dl><dt>13</dt><dd>estações automáticas do INMET</dd></dl>
+<dl><dt>78</dt><dd>municípios, em 10 micro e 4 macrorregiões</dd></dl>
+:::
+
+## O problema
+
+A SEAMA precisa responder perguntas simples com rapidez: este ano está mais seco que o normal na região norte? Onde a chuva ficou abaixo da média nos últimos meses? Os dados existem, mas o INMET os publica em planilhas anuais, uma por estação, com falhas, horário em UTC e nenhum recorte regional. Cada pergunta virava uma tarefa manual em Excel.
+
+O projeto tem dois públicos. A gestão usa os dados para decidir sobre seca, chuva extrema e adaptação às mudanças climáticas. A sociedade, que inclui pesquisadores, jornalistas e a população, ganha acesso aberto à série histórica.
+
+## Os dados
+
+- **Dados históricos das estações automáticas do INMET**, de 2006 a outubro de 2026.
+- **Malha municipal do IBGE (2025)**, para os limites dos municípios.
+- **Lei Estadual 9.768/2011**, alterada pela Lei 11.174/2020, que define as micro e macrorregiões de planejamento do estado.
+
+## Arquitetura
+
+```{mermaid}
+flowchart LR
+  A[Planilhas do INMET<br/>por estação e ano] --> B[ETL em Python<br/>limpeza e padronização]
+  C[Malha do IBGE<br/>e leis estaduais] --> D
+  B --> D[(PostgreSQL + PostGIS<br/>esquema estrela)]
+  D --> E[Views SQL<br/>climatologia e anomalias]
+  E --> F[Painel Power BI]
+  D --> G[Mapas no QGIS]
+```
+
+O banco `ambiental_es` segue um esquema estrela. A tabela fato `f_medicao` guarda as medições horárias em UTC, com falhas registradas como nulas e não como zero. As dimensões cobrem estações, variáveis, municípios, micro e macrorregiões e fontes de dados. O banco foi pensado como o primeiro módulo de um banco de dados ambientais do Espírito Santo, para receber depois temperatura, qualidade do ar e outras fontes.
+
+Seis views SQL alimentam o painel: chuva mensal, climatologia por estação e por região, anomalias, anomalias regionais e um controle de qualidade que compara cada estação com as vizinhas.
+
+## Decisões que moldaram o projeto
+
+Cada decisão importante está registrada como um ADR (*Architecture Decision Record*) no repositório, com as alternativas descartadas.
+
+- **Chuva agregada pelo dia civil.** A medição chega em UTC; somar pelo dia local evita que a chuva da noite caia no dia errado.
+- **Climatologia só com pelo menos 5 anos válidos por estação**, e anos com menos de 12 meses válidos sinalizados. Com cerca de 20 anos de dados automáticos, o painel mostra anomalias, mas não afirma tendências, que exigiriam 30 anos ou mais.
+- **Mapa por região, e não superfície interpolada.** A rede é esparsa: a macrorregião Central Sul não tem estação em operação, e uma interpolação simples ignoraria o relevo da serra. O painel mostra essa lacuna em vez de escondê-la.
+- **Acesso pelo portal e não pela API.** A API do INMET exige um acordo de cooperação técnica. Por isso a atualização diária automática ficou suspensa, e o histórico vem do portal.
+
+::: {.callout-note appearance="simple"}
+## Um exemplo de validação
+
+Ao dissolver os municípios em regiões com `ST_Union`, a microrregião Metropolitana apareceu com 73 partes e um ponto a mais de 1.000 km da costa: as ilhas de Trindade e Martim Vaz, que pertencem a Vitória. O recorte na view ficou com critério objetivo (só partes a oeste de 39° W), e a área total do mapa foi conferida com a oficial do IBGE: 46.074,4 km².
+:::
+
+## Resultado
+
+- Banco montado e reproduzível: a carga completa leva de 4 a 5 minutos, e a receita de reconstrução está documentada e testada.
+- Painel em Power BI com as duas primeiras páginas prontas: chuva do ano escolhido contra a climatologia, por localidade e região.
+- Mapas no QGIS conectados direto ao PostGIS, em construção: a rede de estações, a chuva média e a anomalia de um ano por microrregião.
+
+<!-- TODO: quando houver, acrescente quem usou o painel e para quê (ex.: reunião, relatório, decisão). -->
+
+## Como o projeto foi conduzido
+
+Trabalho em sprints semanais com quadro Kanban, estimativas por *planning poker*, issues e pull requests no GitHub, mesmo sendo uma equipe de uma pessoa. Cada sprint termina com revisão e retrospectiva.
+
+## Limitações e próximos passos
+
+- A rede do INMET é pequena para um estado com o relevo do Espírito Santo. Incorporar estimativas de chuva por satélite e outras redes é o caminho natural.
+- A validação cruzada dos métodos de preenchimento de falhas está em andamento.
+- A atualização automática depende do acesso à API do INMET.
+
+[Voltar aos projetos](../index.qmd#projetos)

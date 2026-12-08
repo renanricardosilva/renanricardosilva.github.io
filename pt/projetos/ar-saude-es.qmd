@@ -1,0 +1,34 @@
+---
+pagetitle: "Qualidade do ar e saúde, escopo do projeto"
+description: "Projeto em construção que cruza qualidade do ar e internações respiratórias na Grande Vitória."
+---
+
+::: {.cabecalho-caso .ar}
+# Qualidade do ar e saúde
+
+[Quando a qualidade do ar piora na Grande Vitória, as internações por doenças respiratórias aumentam? Este projeto monta a base de dados para responder a essa pergunta com rigor.]{.resumo}
+
+[[Repositório no GitHub](https://github.com/renanricardosilva/ar-saude-es)]{.links}
+:::
+
+::: {.callout-note appearance="simple"}
+Projeto em construção. Esta página descreve o escopo e será atualizada a cada etapa concluída.
+:::
+
+## A pergunta
+
+A poluição do ar na Grande Vitória é um tema antigo de debate público, sobretudo pela poeira sedimentável. Medições existem há anos, assim como os registros de internação do SUS, mas raramente são analisados juntos com o cuidado que a pergunta exige: defasagens entre exposição e internação, sazonalidade, efeito do clima e diferenças entre municípios.
+
+## Escopo
+
+- **Dados de qualidade do ar** das redes do IEMA: a Rede Automática de Monitoramento da Qualidade do Ar (RAMQAr) e a rede de monitoramento de partículas sedimentáveis, nas versões oficial mensal e automática horária.
+- **Dados de saúde** do SUS (DATASUS), com internações por doenças respiratórias.
+- **Recorte inicial:** os municípios da Grande Vitória.
+
+## Etapas
+
+1. Engenharia de dados: coleta, padronização e um banco relacional no mesmo padrão do [chuva-es](chuva-es.qmd).
+2. Análise exploratória das séries de poluentes e internações.
+3. Modelagem estatística da associação entre exposição e internações, controlando clima e sazonalidade.
+
+[Voltar aos projetos](../index.qmd#projetos)

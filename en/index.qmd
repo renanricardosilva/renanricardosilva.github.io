@@ -1,0 +1,156 @@
+---
+pagetitle: "Renan Ricardo Silva, environmental data"
+description: "Environmental data engineering, management and analysis in Espírito Santo, Brazil: rain, air and forest data for public decision-making."
+---
+
+::: {.abertura #summary}
+[Rain, air and forest data from Espírito Santo, Brazil, built for the people who make decisions.]{.tese}
+
+::: {.apresentacao}
+I'm an agronomist trained at the University of São Paulo (USP) and I'm currently studying for a technology degree in Databases at Senac. Since 2023 I have headed the Environmental Management and Quality Division at SEAMA-ES, the Espírito Santo State Department of Environment and Water Resources. There, I design and build databases, engineer data pipelines and create management dashboards with Python, SQL, Power BI and QGIS, and I am responsible for forest monitoring, air quality, steel industry waste, climate and environmental disaster response.
+
+Beyond work, I'm from São Paulo state, fell in love with Vitória, Espírito Santo, and have lived here since mid-2022. I'm passionate about sports, the ocean, nature, rock 'n' roll, this country and my family! Oh, and of course my two cats, who keep me company on this journey <3
+:::
+
+```{=html}
+<ul class="icones icones-esquerda" aria-label="Contact">
+  <li><a href="mailto:rrsilva.agro@gmail.com" aria-label="Email" title="Email"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a></li>
+  <li><a href="https://www.linkedin.com/in/renanricardosilva/" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+  <li><a href="https://github.com/renanricardosilva" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+</ul>
+```
+:::
+
+## Projects {#projects}
+
+Detailed case studies are in Portuguese for now.
+
+::: {.projeto .chuva}
+[![](../assets/projetos/chuva-es.png){.capa fig-alt="Screenshot of the Espírito Santo rainfall dashboard"}](../pt/projetos/chuva-es.qmd)
+
+[Evolving]{.situacao}
+
+### [Rainfall in Espírito Santo](../pt/projetos/chuva-es.qmd)
+
+A database, pipeline and dashboard with 2006–2026 rainfall from INMET weather stations, by municipality, micro-region and macro-region, compared with each location's climatology.
+
+[Python, PostgreSQL/PostGIS, QGIS and Power BI]{.ferramentas}
+
+[[Case study (PT)](../pt/projetos/chuva-es.qmd) [Repository](https://github.com/renanricardosilva/chuva-es)]{.links}
+:::
+
+::: {.projeto .floresta}
+[![](../assets/projetos/monitoramento-florestal.png){.capa fig-alt="Screenshot of the forest monitoring dashboard"}](../pt/projetos/monitoramento-florestal.qmd)
+
+[In use by the ES MAIS working group]{.situacao}
+
+### [Forest monitoring](../pt/projetos/monitoramento-florestal.qmd)
+
+A dashboard that follows satellite deforestation alerts from detection to the state's response: screening, field inspection, fines and embargoes, by municipality and region.
+
+[Python and Power BI, with data from SCCON (Brasil MAIS program) and Idaf]{.ferramentas}
+
+[[Case study (PT)](../pt/projetos/monitoramento-florestal.qmd) [Repository](https://github.com/renanricardosilva/monitoramento-florestal-es)]{.links}
+:::
+
+::: {.projeto .ar}
+[In progress]{.situacao}
+
+### [Air quality and health](../pt/projetos/ar-saude-es.qmd)
+
+Links air quality measurements from the state environmental agency (IEMA) with respiratory hospital admissions from Brazil's public health system (SUS) in Greater Vitória, starting with data engineering and moving on to statistical analysis.
+
+[Python and SQL, with IEMA and DATASUS data]{.ferramentas}
+
+[[Project scope (PT)](../pt/projetos/ar-saude-es.qmd) [Repository](https://github.com/renanricardosilva/ar-saude-es)]{.links}
+:::
+
+## Experience {#experience}
+
+::: {.cargo}
+### Head of Environmental Management and Quality
+
+[Espírito Santo State Department of Environment and Water Resources (SEAMA-ES), Vitória, Brazil. 2023 to present.]{.onde}
+
+- Responsible for the state's accession to the Brasil MAIS Program, run by the Ministry of Justice and Public Security and operated by the Federal Police. Through it, the state gained access to daily high-resolution satellite imagery of its entire territory.
+- Management of the contract with the company that runs the ES MAIS Platform, through which the state receives daily alerts of land cover change caused by deforestation, fires, construction in irregular areas or floods. The alerts are generated from Brasil MAIS imagery.
+- Coordination of the ES MAIS working group, which runs the Brasil MAIS Program in Espírito Santo with a wide range of government departments, agencies, institutions and municipalities.
+- Coordination of the drafting of Decree 6.076-R/2025, which regulates the State Air Quality Policy, and deployment of the automatic settleable dust monitoring network in Greater Vitória.
+- Coordination of the Inter-institutional Working Group on Steel Slag, with representatives from government departments and agencies, the Public Prosecutor's Office and companies in the sector. The group's goal is to draft a new state policy on the subject.
+- Responsible for building an environmental database, along with pipelines and dashboards in Python, SQL and Power BI for each of these areas.
+
+[See all public-sector work, by area (in Portuguese)](../pt/gestao-publica.qmd)
+:::
+
+::: {.cargo}
+### Trainee, Innovation Division
+
+[Espírito Santo Research and Innovation Foundation (FAPES). May 2022 to June 2023.]{.onde}
+
+Climate change, process mapping and standardisation, and a dashboard on the foundation's research funding.
+:::
+
+::: {.cargo}
+### Training Analyst
+
+[ACT Digital, for Mercedes-Benz, Campinas, Brazil. March 2021 to May 2022.]{.onde}
+
+Managed training for the truck and bus dealership network, with targets for each dealership and automated progress reports.
+:::
+
+::: {.cargo}
+### Geoprocessing Intern
+
+[Embrapa (Brazilian Agricultural Research Corporation), Campinas, Brazil. August 2019 to March 2021.]{.onde}
+
+Amazon Fund project: ArcGIS maps of the Amazon region for the company's scientific publications and assessment of soil erodibility.
+:::
+
+## Education {#education}
+
+::: {.cargo}
+### Technology Degree in Databases
+
+[SENAC University Centre. In progress.]{.onde}
+:::
+
+::: {.cargo}
+### MBA in Data Science and Big Data Analytics
+
+[Faculdade Metropolitana. In progress.]{.onde}
+:::
+
+::: {.cargo}
+### MBA in Internet of Things and Big Data
+
+[Faculdade Metropolitana. 2023.]{.onde}
+:::
+
+::: {.cargo}
+### Agronomic Engineering
+
+[University of São Paulo (USP). 2019.]{.onde}
+
+:::
+
+## Courses {#courses}
+
+::: {.cursos}
+- **Data Engineering** (Engenharia de Dados), Ada / Santander Coders. 324 h, December 2023.
+- **Data Governance** (Governança de Dados), Enap, Brazil's National School of Public Administration. March 2024.
+- **Professional Agilist** (Agilista Profissional), MindMaster Treinamentos. December 2023.
+- **Back-End Track, Oracle Next Education**, Alura. October 2023.
+- **Business Agility Track**, Alura. September 2023.
+:::
+
+## Contact {#contact}
+
+Open to data opportunities, remote or on-site.
+
+```{=html}
+<ul class="icones icones-esquerda icones-com-texto" aria-label="Contact">
+  <li><a href="mailto:rrsilva.agro@gmail.com"><i class="bi bi-envelope-fill" aria-hidden="true"></i> Email</a></li>
+  <li><a href="https://www.linkedin.com/in/renanricardosilva/"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+  <li><a href="https://github.com/renanricardosilva"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a></li>
+</ul>
+```

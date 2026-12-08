@@ -1,0 +1,28 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "!README.md"
+
+website:
+  title: "Renan Ricardo Silva"
+  description: "Analista de dados ambientais: chuva, ar e floresta do Espírito Santo em dados para a gestão pública."
+  # Com o repositório renanricardosilva.github.io, o site fica na raiz deste domínio.
+  site-url: "https://renanricardosilva.github.io"
+  repo-url: "https://github.com/renanricardosilva/renanricardosilva.github.io"
+  favicon: assets/favicon.svg
+  open-graph:
+    image: assets/og.png
+  page-navigation: false
+  # Sem barra do Quarto: cada idioma tem o próprio cabeçalho (pasta _partes/).
+
+format:
+  html:
+    theme: [cosmo, assets/tema.scss]
+    toc: false
+    smooth-scroll: true
+    link-external-newwindow: true
+    title-block-banner: false
+    mermaid:
+      theme: dark

@@ -1,0 +1,349 @@
+/*-- scss:defaults --*/
+
+// Paleta escura, no azul-petróleo dos painéis.
+// Cada tema de dados tem a sua cor, e ela só aparece onde o tema aparece.
+$fundo:      #0F2230;  // fundo da página
+$superficie: #16303F;  // blocos e botões
+$texto:      #E4ECEF;  // texto principal
+$suave:      #9CB2BD;  // texto secundário
+$linha:      #27465A;  // divisórias
+$chuva:      #6AB0E6;  // projeto de chuva e links
+$floresta:   #74C493;  // monitoramento florestal
+$ar:         #E3AE55;  // qualidade do ar (âmbar, como o "seco" do painel)
+
+$body-bg: $fundo;
+$body-color: $texto;
+$link-color: $chuva;
+$link-hover-color: lighten($chuva, 12%);
+$primary: $chuva;
+$border-color: $linha;
+$code-color: $texto;
+
+$font-family-sans-serif: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+$headings-font-family: "Public Sans", system-ui, sans-serif;
+$headings-font-weight: 700;
+$headings-color: $texto;
+$font-size-root: 17px;
+$line-height-base: 1.6;
+
+/*-- scss:rules --*/
+
+@import url("https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+body {
+  font-feature-settings: "tnum" 1;      // números tabulares: dados alinham
+  -webkit-font-smoothing: antialiased;
+}
+
+main.content { max-width: 46rem; }
+
+h1, h2, h3 { letter-spacing: -0.015em; }
+h2, .h2 {
+  font-size: 1.45rem;
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  padding-bottom: 0;
+  border-top: 1px solid $linha;
+  border-bottom: none !important;
+}
+h3 { font-size: 1.1rem; margin-top: 2rem; }
+
+a { text-underline-offset: 0.18em; }
+a:focus-visible {
+  outline: 3px solid $chuva;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+code { color: $texto; background: rgba(255, 255, 255, 0.07); padding: 0.1em 0.3em; border-radius: 3px; }
+.callout { border-radius: 2px; background: $superficie !important; border-color: $linha !important; }
+.callout.callout-style-simple { border-left: 4px solid $chuva !important; }
+.callout .callout-icon::before { filter: invert(1) opacity(0.6); }
+blockquote { border-left: 3px solid $linha; color: $suave; }
+
+// ---------- Cabeçalho e rodapé de cada idioma ----------
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin: 0 0 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid $linha;
+
+  .marca { color: $texto; font-weight: 700; text-decoration: none; font-size: 1.05rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
+  nav a { color: $suave; text-decoration: none; font-size: 0.95rem; }
+  nav a:hover { color: $texto; text-decoration: underline; }
+  .idioma { color: $chuva; font-weight: 600; }
+}
+
+.rodape {
+  margin: 4rem 0 0;
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid $linha;
+  p { font-size: 0.88rem; color: $suave; margin: 0; }
+}
+
+// ---------- Página de entrada (escolha do idioma) ----------
+
+body.entrada {
+  #quarto-header, .nav-footer, #quarto-content > #quarto-sidebar { display: none; }
+  #quarto-content { padding: 0; }
+}
+
+.entrada-conteudo {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.5rem;
+
+  .foto {
+    width: 176px;
+    height: 176px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid $superficie;
+    box-shadow: 0 0 0 2px $chuva;
+    margin-bottom: 1.75rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 6vw, 2.9rem);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.6rem;
+    border: 0;
+    padding: 0;
+  }
+  .linha { font-size: 1.1rem; color: $texto; margin: 0; }
+  .linha-en { color: $suave; margin-top: 0.15rem; }
+
+  .escolha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 15rem));
+    gap: 1rem;
+    margin: 2.75rem 0 2rem;
+
+    a {
+      display: block;
+      padding: 1.1rem 1.25rem;
+      text-align: left;
+      text-decoration: none;
+      background: $superficie;
+      border: 1px solid $linha;
+      border-radius: 6px;
+      color: $texto;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    a:hover { border-color: $chuva; background: lighten($superficie, 3%); }
+    strong { display: block; font-size: 1.15rem; margin-bottom: 0.15rem; }
+    span { font-size: 0.9rem; color: $suave; }
+  }
+
+  .contatos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1.5rem;
+    a { color: $suave; font-size: 0.92rem; }
+    a:hover { color: $texto; }
+  }
+}
+
+@media (max-width: 34rem) {
+  .entrada-conteudo .escolha { grid-template-columns: minmax(0, 18rem); }
+}
+
+// ---------- Abertura das páginas iniciais de cada idioma ----------
+
+.abertura {
+  padding: 2rem 0 1rem;
+
+  .tese {
+    display: block;
+    font-size: clamp(2rem, 5.2vw, 3.1rem);
+    line-height: 1.08;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.5rem;
+    max-width: 17ch;
+  }
+  .apresentacao { font-size: 1.12rem; max-width: 38rem; }
+}
+
+// A rede de estações: o único elemento gráfico da abertura.
+.rede {
+  margin: 2.25rem 0 0.5rem;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid $linha;
+
+  svg { display: block; width: 100%; max-width: 30rem; height: auto; }
+  .ativa     { fill: $chuva; }
+  .historica { fill: none; stroke: $chuva; stroke-width: 2; }
+  figcaption { font-size: 0.92rem; color: $suave; margin-top: 0.6rem; max-width: 34rem; }
+}
+
+// ---------- Lista de projetos ----------
+
+.projeto {
+  padding: 1.25rem 0 1.25rem 1.25rem;
+  border-left: 4px solid var(--cor);
+  margin: 0 0 1.5rem;
+
+  &.chuva    { --cor: #{$chuva}; }
+  &.floresta { --cor: #{$floresta}; }
+  &.ar       { --cor: #{$ar}; }
+
+  h3, h3 a { font-weight: 700 !important; }
+  h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.3rem;
+    a { color: $texto; text-decoration: none; }
+    a:hover { color: var(--cor); text-decoration: underline; }
+  }
+  p { margin: 0 0 0.5rem; }
+  .ferramentas { font-size: 0.9rem; color: $suave; }
+  .situacao {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--cor);
+    margin-bottom: 0.35rem;
+  }
+  .links a { margin-right: 1.1rem; font-weight: 600; font-size: 0.95rem; }
+}
+
+// ---------- Estudos de caso ----------
+
+.cabecalho-caso {
+  border-left: 4px solid var(--cor);
+  padding-left: 1.25rem;
+  margin: 1.5rem 0 2rem;
+
+  &.chuva    { --cor: #{$chuva}; }
+  &.floresta { --cor: #{$floresta}; }
+  &.ar       { --cor: #{$ar}; }
+
+  h1 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); margin: 0 0 0.6rem; letter-spacing: -0.025em; }
+  .resumo { display: block; font-size: 1.12rem; margin: 0 0 0.75rem; }
+  .links a { margin-right: 1.1rem; font-weight: 600; }
+}
+
+// Fichas de fatos (números reais do projeto, nunca decorativos)
+.ficha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0 1.5rem;
+  margin: 1.5rem 0;
+  dl { margin: 0; padding: 0.75rem 0; border-top: 1px solid $linha; }
+  dt { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+  dd { font-size: 0.88rem; color: $suave; margin: 0; }
+}
+
+// Gestão pública: entregas por frente
+.frente {
+  margin: 0 0 2rem;
+  h3 { margin-top: 0.5rem; }
+  ul { padding-left: 1.1rem; }
+  li { margin-bottom: 0.45rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  * { transition: none !important; }
+}
+
+// Código no meio do texto (o Quarto aplica fundo claro por padrão)
+p code:not(.sourceCode), li code:not(.sourceCode), .callout code {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: $texto !important;
+}
+
+// ---------- v3: fundo da entrada, ícones, capas e currículo ----------
+
+body.entrada {
+  background-color: $fundo;
+  background-image:
+    radial-gradient(ellipse at center, rgba(15, 34, 48, 0.55) 0%, rgba(15, 34, 48, 0) 60%),
+    url("assets/fundo-entrada.webp");
+  background-size: cover, cover;
+  background-position: center, center;
+  background-attachment: fixed, fixed;
+}
+@media (max-width: 48rem) {
+  body.entrada { background-attachment: scroll, scroll; background-position: center, 30% center; }
+}
+
+.icones {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  font-size: 1.45rem;
+  a { color: $suave; text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; }
+  a:hover { color: $chuva; }
+}
+.icones-esquerda { justify-content: flex-start; margin-top: 1.5rem; }
+.icones-com-texto { font-size: 1rem; gap: 1.6rem; i { font-size: 1.3rem; } }
+
+.entrada-conteudo .escolha a { background: rgba(22, 48, 63, 0.88); }
+
+// Capa do projeto (captura do painel), que abre o estudo de caso
+.projeto .capa, .projeto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid $linha;
+  border-radius: 4px;
+  margin: 0 0 1rem;
+}
+.projeto p:has(> a > img) { margin: 0; }
+.projeto a:hover img { border-color: var(--cor); }
+
+// Experiência e formação
+.cargo {
+  margin: 0 0 1.75rem;
+  h3 { margin: 1.5rem 0 0.2rem; font-size: 1.12rem; }
+  .onde { display: block; color: $suave; font-size: 0.95rem; margin-bottom: 0.5rem; }
+  ul { padding-left: 1.1rem; margin-bottom: 0.5rem; }
+  li { margin-bottom: 0.35rem; }
+}
+
+.cursos ul { padding-left: 1.1rem; }
+.cursos li { margin-bottom: 0.55rem; }
+.cursos a { font-size: 0.92rem; margin-left: 0.35rem; }
+
+// Abertura: título centralizado e bio justificada
+.abertura {
+  .tese {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .apresentacao {
+    text-align: justify;
+    hyphens: auto;          // hifeniza palavras longas e evita buracos entre as palavras
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .icones-esquerda { justify-content: center; }
+}
+// Texto justificado: experiência (páginas iniciais) e página de entregas
+.cargo p, .cargo li,
+body.pagina-justificada main.content p,
+body.pagina-justificada main.content li {
+  text-align: justify;
+  hyphens: auto;
+}
+// Linhas curtas de local e período não devem esticar
+.cargo .onde { text-align: left; }
