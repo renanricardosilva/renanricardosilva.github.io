@@ -1,19 +1,19 @@
 ---
 pagetitle: "Chuva no Espírito Santo, estudo de caso"
-description: "Banco PostGIS, pipeline e painel com 20 anos de chuva das estações do INMET no Espírito Santo."
+description: "Banco PostGIS, pipeline, painel e mapas com 20 anos de chuva das estações do INMET no Espírito Santo, e análises do El Niño e de machine learning."
 ---
 
 ::: {.cabecalho-caso .chuva}
 # Chuva no Espírito Santo
 
-[Um banco de dados ambientais do estado, começando pela chuva: 20 anos de medições horárias do INMET organizadas por município, microrregião e macrorregião, e um painel que compara cada ano com a climatologia do lugar.]{.resumo}
+[Um banco de dados ambientais do estado, começando pela chuva: 20 anos de medições horárias do INMET organizadas por município, microrregião e macrorregião, um painel que compara cada ano com a climatologia do lugar, mapas no QGIS e análises da relação da chuva com o El Niño e a La Niña.]{.resumo}
 
 [[Repositório no GitHub](https://github.com/renanricardosilva/chuva-es) <!-- TODO: link do painel publicado quando a plataforma de painéis estiver no ar -->]{.links}
 :::
 
 ::: {.ficha}
-<dl><dt>3.578.640</dt><dd>medições horárias no banco</dd></dl>
-<dl><dt>2006–2026</dt><dd>período coberto, até out/2026</dd></dl>
+<dl><dt>3.594.480</dt><dd>medições horárias no banco</dd></dl>
+<dl><dt>2006–2026</dt><dd>período coberto, até nov/2026</dd></dl>
 <dl><dt>13</dt><dd>estações automáticas do INMET</dd></dl>
 <dl><dt>78</dt><dd>municípios, em 10 micro e 4 macrorregiões</dd></dl>
 :::
@@ -26,7 +26,8 @@ O projeto tem dois públicos. A gestão usa os dados para decidir sobre seca, ch
 
 ## Os dados
 
-- **Dados históricos das estações automáticas do INMET**, de 2006 a outubro de 2026.
+- **Dados históricos das estações automáticas do INMET**, de 2006 a novembro de 2026, atualizados a cada mês publicado.
+- **Índices RONI e ONI do CPC/NOAA**, que medem o El Niño e a La Niña desde 1950.
 - **Malha municipal do IBGE (2025)**, para os limites dos municípios.
 - **Lei Estadual 9.768/2011**, alterada pela Lei 11.174/2020, que define as micro e macrorregiões de planejamento do estado.
 
@@ -40,11 +41,13 @@ flowchart LR
   D --> E[Views SQL<br/>climatologia e anomalias]
   E --> F[Painel Power BI]
   D --> G[Mapas no QGIS]
+  H[Índices do El Niño<br/>CPC/NOAA] --> D
+  E --> I[Notebooks<br/>El Niño e machine learning]
 ```
 
 O banco `ambiental_es` segue um esquema estrela. A tabela fato `f_medicao` guarda as medições horárias em UTC, com falhas registradas como nulas e não como zero. As dimensões cobrem estações, variáveis, municípios, micro e macrorregiões e fontes de dados. O banco foi pensado como o primeiro módulo de um banco de dados ambientais do Espírito Santo, para receber depois temperatura, qualidade do ar e outras fontes.
 
-Seis views SQL alimentam o painel: chuva mensal, climatologia por estação e por região, anomalias, anomalias regionais e um controle de qualidade que compara cada estação com as vizinhas.
+Seis views SQL alimentam o painel: chuva mensal, climatologia por estação e por região, anomalias, anomalias regionais e um controle de qualidade que compara cada estação com as vizinhas. Outras views calculam a chuva diária, as fases do El Niño e os índices de extremos do padrão internacional ETCCDI/ClimDex (maior chuva em um dia, dias de chuva forte, maior sequência seca). As bases mais pesadas são materializadas: a anomalia regional caiu de 21 s para 0,4 s.
 
 ## Decisões que moldaram o projeto
 
@@ -53,6 +56,8 @@ Cada decisão importante está registrada como um ADR (*Architecture Decision Re
 - **Chuva agregada pelo dia civil.** A medição chega em UTC; somar pelo dia local evita que a chuva da noite caia no dia errado.
 - **Climatologia só com pelo menos 5 anos válidos por estação**, e anos com menos de 12 meses válidos sinalizados. Com cerca de 20 anos de dados automáticos, o painel mostra anomalias, mas não afirma tendências, que exigiriam 30 anos ou mais.
 - **Mapa por região, e não superfície interpolada.** A rede é esparsa: a macrorregião Central Sul não tem estação em operação, e uma interpolação simples ignoraria o relevo da serra. O painel mostra essa lacuna em vez de escondê-la.
+- **Ponderação regional para preencher falhas.** Numa validação cruzada com 2.171 meses escondidos, ela empatou com o IDW no erro, mas sem o viés que deixava as regiões secas mais chuvosas, o erro mais perigoso para monitorar estiagem.
+- **RONI, e não ONI, para medir o El Niño.** Desde 2026, o índice oficial da NOAA desconta o aquecimento de todo o oceano tropical; o ONI ficou como teste de sensibilidade.
 - **Acesso pelo portal e não pela API.** A API do INMET exige um acordo de cooperação técnica. Por isso a atualização diária automática ficou suspensa, e o histórico vem do portal.
 
 ::: {.callout-note appearance="simple"}
@@ -61,22 +66,43 @@ Cada decisão importante está registrada como um ADR (*Architecture Decision Re
 Ao dissolver os municípios em regiões com `ST_Union`, a microrregião Metropolitana apareceu com 73 partes e um ponto a mais de 1.000 km da costa: as ilhas de Trindade e Martim Vaz, que pertencem a Vitória. O recorte na view ficou com critério objetivo (só partes a oeste de 39° W), e a área total do mapa foi conferida com a oficial do IBGE: 46.074,4 km².
 :::
 
+## As análises
+
+### A chuva e o El Niño
+
+![Chuva de cada primavera e verão no estado, colorida pela fase do El Niño](../../assets/projetos/chuva-es-enso.png){fig-alt="Gráfico de barras com a anomalia da chuva no Espírito Santo em cada primavera e cada verão de 2007 a 2026, colorido pela fase do El Niño e da La Niña"}
+
+As primaveras e os verões com El Niño tenderam a ser **mais secos** no Espírito Santo, com menos dias de chuva forte e veranicos mais longos: 45 de 50 correlações apontam nessa direção, em quase todas as regiões. Mas, com só 5 episódios de El Niño por estação do ano em 20 anos, nenhum teste passa na correção para múltiplos testes, e parte do sinal vem da seca de 2015/16. A conclusão comunicada à gestão é a que os dados sustentam: **um sinal de atenção, e não uma previsão**.
+
+### Machine learning no preenchimento de falhas
+
+Um modelo de *gradient boosting* foi testado contra a ponderação regional, deixando um ano inteiro de fora a cada rodada para não haver vazamento de dados. Resultado: **empate** (56,5 contra 56,1 mm de erro, com intervalo de 95% incluindo o zero). O método clássico continua, porque não perde, não precisa ser treinado de novo quando a rede muda e é fácil de explicar.
+
+::: {.callout-note appearance="simple"}
+## Um exemplo de rigor: o modelo que parecia vencer
+
+Na primeira rodada, o modelo pareceu 5,4% melhor, com intervalo de confiança fora do zero. Antes de comemorar, a referência foi conferida com o resultado conhecido, e não bateu: o desenho do teste prejudicava o método clássico. Corrigido o desenho, o empate apareceu. Um modelo novo só vence de verdade se a referência estiver no seu melhor.
+:::
+
 ## Resultado
 
 - Banco montado e reproduzível: a carga completa leva de 4 a 5 minutos, e a receita de reconstrução está documentada e testada.
 - Painel em Power BI com as duas primeiras páginas prontas: chuva do ano escolhido contra a climatologia, por localidade e região.
-- Mapas no QGIS conectados direto ao PostGIS, em construção: a rede de estações, a chuva média e a anomalia de um ano por microrregião.
+- Três mapas no QGIS conectados direto ao PostGIS: a rede de estações, a chuva média e a anomalia de um ano, parametrizada pelo ano.
+- Dois notebooks de análise, sobre o El Niño e a La Niña e sobre machine learning no preenchimento de falhas, com as decisões registradas em ADRs.
+- Uma [apostila do projeto](https://github.com/renanricardosilva/chuva-es/tree/main/docs/apostila), que explica os conceitos, os padrões e as decisões, atualizada a cada sprint.
 
 <!-- TODO: quando houver, acrescente quem usou o painel e para quê (ex.: reunião, relatório, decisão). -->
 
 ## Como o projeto foi conduzido
 
-Trabalho em sprints semanais com quadro Kanban, estimativas por *planning poker*, issues e pull requests no GitHub, mesmo sendo uma equipe de uma pessoa. Cada sprint termina com revisão e retrospectiva.
+Trabalho em sprints semanais com quadro Kanban, estimativas por *planning poker*, issues e pull requests no GitHub, mesmo sendo uma equipe de uma pessoa. Cada sprint termina com revisão e retrospectiva, e a receita do banco é refeita do zero e conferida com o banco principal. Desde a Sprint 3, quando o *planning poker* começou, o compromisso foi entregue inteiro em todas as sprints, com a velocidade subindo de 36 para 49 pontos.
 
 ## Limitações e próximos passos
 
 - A rede do INMET é pequena para um estado com o relevo do Espírito Santo. Incorporar estimativas de chuva por satélite e outras redes é o caminho natural.
-- A validação cruzada dos métodos de preenchimento de falhas está em andamento.
+- Machine learning tem espaço com informação que os métodos clássicos não usam, como chuva estimada por satélite e reanálise.
+- A análise do El Niño será refeita com a primavera de 2026, em pleno El Niño muito forte, quando dezembro for publicado.
 - A atualização automática depende do acesso à API do INMET.
 
 [Voltar aos projetos](../index.qmd#projetos)

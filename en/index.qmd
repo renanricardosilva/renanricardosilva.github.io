@@ -32,9 +32,9 @@ Detailed case studies are in Portuguese for now.
 
 ### [Rainfall in Espírito Santo](../pt/projetos/chuva-es.qmd)
 
-A database, pipeline and dashboard with 2006–2026 rainfall from INMET weather stations, by municipality, micro-region and macro-region, compared with each location's climatology.
+A database, pipeline, dashboard and maps with 2006–2026 rainfall from INMET weather stations, by municipality, micro-region and macro-region, compared with each location's climatology, plus El Niño and machine learning analyses.
 
-[Python, PostgreSQL/PostGIS, QGIS and Power BI]{.ferramentas}
+[Python, PostgreSQL/PostGIS, QGIS, Power BI and scikit-learn]{.ferramentas}
 
 [[Case study (PT)](../pt/projetos/chuva-es.qmd) [Repository](https://github.com/renanricardosilva/chuva-es)]{.links}
 :::
