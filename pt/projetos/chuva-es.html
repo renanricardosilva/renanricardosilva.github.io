@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Banco PostGIS, pipeline e painel com 20 anos de chuva das estações do INMET no Espírito Santo.">
+<meta name="description" content="Banco PostGIS, pipeline, painel e mapas com 20 anos de chuva das estações do INMET no Espírito Santo, e análises do El Niño e de machine learning.">
 
 <title>Chuva no Espírito Santo, estudo de caso – Renan Ricardo Silva</title>
 <style>
@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-d4d00060e88484dd96f02b95849ded96.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-e307b1c9f62aee69102f87015408e20d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -83,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <meta property="og:title" content="Chuva no Espírito Santo, estudo de caso">
-<meta property="og:description" content="Banco PostGIS, pipeline e painel com 20 anos de chuva das estações do INMET no Espírito Santo.">
+<meta property="og:description" content="Banco PostGIS, pipeline, painel e mapas com 20 anos de chuva das estações do INMET no Espírito Santo, e análises do El Niño e de machine learning.">
 <meta property="og:image" content="https://renanricardosilva.github.io/assets/og.png">
 <meta property="og:site_name" content="Renan Ricardo Silva">
 <meta property="og:image:height" content="630">
@@ -101,40 +101,29 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 <header class="topo">
-
   <a class="marca" href="../../pt/">Renan Ricardo Silva</a>
-
   <nav aria-label="Navegação principal">
-
     <a href="../../pt/#projetos">Projetos</a>
-
     <a href="../../pt/#experiencia">Experiência</a>
-
     <a href="../../pt/#formacao">Formação</a>
-
     <a href="../../pt/#cursos">Cursos</a>
-
     <a href="../../pt/#contato">Contato</a>
-
     <a class="idioma" href="../../en/" lang="en">English</a>
-
   </nav>
-
 </header>
-
 
 
 
 
 <section id="chuva-no-espírito-santo" class="level1 cabecalho-caso chuva">
 <h1>Chuva no Espírito Santo</h1>
-<p><span class="resumo">Um banco de dados ambientais do estado, começando pela chuva: 20 anos de medições horárias do INMET organizadas por município, microrregião e macrorregião, e um painel que compara cada ano com a climatologia do lugar.</span></p>
+<p><span class="resumo">Um banco de dados ambientais do estado, começando pela chuva: 20 anos de medições horárias do INMET organizadas por município, microrregião e macrorregião, um painel que compara cada ano com a climatologia do lugar, mapas no QGIS e análises da relação da chuva com o El Niño e a La Niña.</span></p>
 <p><span class="links"><a href="https://github.com/renanricardosilva/chuva-es">Repositório no GitHub</a> <!-- TODO: link do painel publicado quando a plataforma de painéis estiver no ar --></span></p>
 </section>
 <div class="ficha">
 <dl>
 <dt>
-3.578.640
+3.594.480
 </dt>
 <dd>
 medições horárias no banco
@@ -145,7 +134,7 @@ medições horárias no banco
 2006–2026
 </dt>
 <dd>
-período coberto, até out/2026
+período coberto, até nov/2026
 </dd>
 </dl>
 <dl>
@@ -173,7 +162,8 @@ municípios, em 10 micro e 4 macrorregiões
 <section id="os-dados" class="level2">
 <h2 class="anchored" data-anchor-id="os-dados">Os dados</h2>
 <ul>
-<li><strong>Dados históricos das estações automáticas do INMET</strong>, de 2006 a outubro de 2026.</li>
+<li><strong>Dados históricos das estações automáticas do INMET</strong>, de 2006 a novembro de 2026, atualizados a cada mês publicado.</li>
+<li><strong>Índices RONI e ONI do CPC/NOAA</strong>, que medem o El Niño e a La Niña desde 1950.</li>
 <li><strong>Malha municipal do IBGE (2025)</strong>, para os limites dos municípios.</li>
 <li><strong>Lei Estadual 9.768/2011</strong>, alterada pela Lei 11.174/2020, que define as micro e macrorregiões de planejamento do estado.</li>
 </ul>
@@ -193,6 +183,8 @@ municípios, em 10 micro e 4 macrorregiões
   D --&gt; E[Views SQL&lt;br/&gt;climatologia e anomalias]
   E --&gt; F[Painel Power BI]
   D --&gt; G[Mapas no QGIS]
+  H[Índices do El Niño&lt;br/&gt;CPC/NOAA] --&gt; D
+  E --&gt; I[Notebooks&lt;br/&gt;El Niño e machine learning]
 </pre>
 </div>
 <p></p></figure><p></p>
@@ -200,7 +192,7 @@ municípios, em 10 micro e 4 macrorregiões
 </div>
 </div>
 <p>O banco <code>ambiental_es</code> segue um esquema estrela. A tabela fato <code>f_medicao</code> guarda as medições horárias em UTC, com falhas registradas como nulas e não como zero. As dimensões cobrem estações, variáveis, municípios, micro e macrorregiões e fontes de dados. O banco foi pensado como o primeiro módulo de um banco de dados ambientais do Espírito Santo, para receber depois temperatura, qualidade do ar e outras fontes.</p>
-<p>Seis views SQL alimentam o painel: chuva mensal, climatologia por estação e por região, anomalias, anomalias regionais e um controle de qualidade que compara cada estação com as vizinhas.</p>
+<p>Seis views SQL alimentam o painel: chuva mensal, climatologia por estação e por região, anomalias, anomalias regionais e um controle de qualidade que compara cada estação com as vizinhas. Outras views calculam a chuva diária, as fases do El Niño e os índices de extremos do padrão internacional ETCCDI/ClimDex (maior chuva em um dia, dias de chuva forte, maior sequência seca). As bases mais pesadas são materializadas: a anomalia regional caiu de 21 s para 0,4 s.</p>
 </section>
 <section id="decisões-que-moldaram-o-projeto" class="level2">
 <h2 class="anchored" data-anchor-id="decisões-que-moldaram-o-projeto">Decisões que moldaram o projeto</h2>
@@ -209,6 +201,8 @@ municípios, em 10 micro e 4 macrorregiões
 <li><strong>Chuva agregada pelo dia civil.</strong> A medição chega em UTC; somar pelo dia local evita que a chuva da noite caia no dia errado.</li>
 <li><strong>Climatologia só com pelo menos 5 anos válidos por estação</strong>, e anos com menos de 12 meses válidos sinalizados. Com cerca de 20 anos de dados automáticos, o painel mostra anomalias, mas não afirma tendências, que exigiriam 30 anos ou mais.</li>
 <li><strong>Mapa por região, e não superfície interpolada.</strong> A rede é esparsa: a macrorregião Central Sul não tem estação em operação, e uma interpolação simples ignoraria o relevo da serra. O painel mostra essa lacuna em vez de escondê-la.</li>
+<li><strong>Ponderação regional para preencher falhas.</strong> Numa validação cruzada com 2.171 meses escondidos, ela empatou com o IDW no erro, mas sem o viés que deixava as regiões secas mais chuvosas, o erro mais perigoso para monitorar estiagem.</li>
+<li><strong>RONI, e não ONI, para medir o El Niño.</strong> Desde 2026, o índice oficial da NOAA desconta o aquecimento de todo o oceano tropical; o ONI ficou como teste de sensibilidade.</li>
 <li><strong>Acesso pelo portal e não pela API.</strong> A API do INMET exige um acordo de cooperação técnica. Por isso a atualização diária automática ficou suspensa, e o histórico vem do portal.</li>
 </ul>
 <div class="callout callout-style-simple callout-note callout-titled">
@@ -225,24 +219,57 @@ municípios, em 10 micro e 4 macrorregiões
 </div>
 </div>
 </section>
+<section id="as-análises" class="level2">
+<h2 class="anchored" data-anchor-id="as-análises">As análises</h2>
+<section id="a-chuva-e-o-el-niño" class="level3">
+<h3 class="anchored" data-anchor-id="a-chuva-e-o-el-niño">A chuva e o El Niño</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../assets/projetos/chuva-es-enso.png" class="img-fluid figure-img" alt="Gráfico de barras com a anomalia da chuva no Espírito Santo em cada primavera e cada verão de 2007 a 2026, colorido pela fase do El Niño e da La Niña"></p>
+<figcaption>Chuva de cada primavera e verão no estado, colorida pela fase do El Niño</figcaption>
+</figure>
+</div>
+<p>As primaveras e os verões com El Niño tenderam a ser <strong>mais secos</strong> no Espírito Santo, com menos dias de chuva forte e veranicos mais longos: 45 de 50 correlações apontam nessa direção, em quase todas as regiões. Mas, com só 5 episódios de El Niño por estação do ano em 20 anos, nenhum teste passa na correção para múltiplos testes, e parte do sinal vem da seca de 2015/16. A conclusão comunicada à gestão é a que os dados sustentam: <strong>um sinal de atenção, e não uma previsão</strong>.</p>
+</section>
+<section id="machine-learning-no-preenchimento-de-falhas" class="level3">
+<h3 class="anchored" data-anchor-id="machine-learning-no-preenchimento-de-falhas">Machine learning no preenchimento de falhas</h3>
+<p>Um modelo de <em>gradient boosting</em> foi testado contra a ponderação regional, deixando um ano inteiro de fora a cada rodada para não haver vazamento de dados. Resultado: <strong>empate</strong> (56,5 contra 56,1 mm de erro, com intervalo de 95% incluindo o zero). O método clássico continua, porque não perde, não precisa ser treinado de novo quando a rede muda e é fácil de explicar.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Um exemplo de rigor: o modelo que parecia vencer
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Na primeira rodada, o modelo pareceu 5,4% melhor, com intervalo de confiança fora do zero. Antes de comemorar, a referência foi conferida com o resultado conhecido, e não bateu: o desenho do teste prejudicava o método clássico. Corrigido o desenho, o empate apareceu. Um modelo novo só vence de verdade se a referência estiver no seu melhor.</p>
+</div>
+</div>
+</section>
+</section>
 <section id="resultado" class="level2">
 <h2 class="anchored" data-anchor-id="resultado">Resultado</h2>
 <ul>
 <li>Banco montado e reproduzível: a carga completa leva de 4 a 5 minutos, e a receita de reconstrução está documentada e testada.</li>
 <li>Painel em Power BI com as duas primeiras páginas prontas: chuva do ano escolhido contra a climatologia, por localidade e região.</li>
-<li>Mapas no QGIS conectados direto ao PostGIS, em construção: a rede de estações, a chuva média e a anomalia de um ano por microrregião.</li>
+<li>Três mapas no QGIS conectados direto ao PostGIS: a rede de estações, a chuva média e a anomalia de um ano, parametrizada pelo ano.</li>
+<li>Dois notebooks de análise, sobre o El Niño e a La Niña e sobre machine learning no preenchimento de falhas, com as decisões registradas em ADRs.</li>
+<li>Uma <a href="https://github.com/renanricardosilva/chuva-es/tree/main/docs/apostila">apostila do projeto</a>, que explica os conceitos, os padrões e as decisões, atualizada a cada sprint.</li>
 </ul>
 <!-- TODO: quando houver, acrescente quem usou o painel e para quê (ex.: reunião, relatório, decisão). -->
 </section>
 <section id="como-o-projeto-foi-conduzido" class="level2">
 <h2 class="anchored" data-anchor-id="como-o-projeto-foi-conduzido">Como o projeto foi conduzido</h2>
-<p>Trabalho em sprints semanais com quadro Kanban, estimativas por <em>planning poker</em>, issues e pull requests no GitHub, mesmo sendo uma equipe de uma pessoa. Cada sprint termina com revisão e retrospectiva.</p>
+<p>Trabalho em sprints semanais com quadro Kanban, estimativas por <em>planning poker</em>, issues e pull requests no GitHub, mesmo sendo uma equipe de uma pessoa. Cada sprint termina com revisão e retrospectiva, e a receita do banco é refeita do zero e conferida com o banco principal. Desde a Sprint 3, quando o <em>planning poker</em> começou, o compromisso foi entregue inteiro em todas as sprints, com a velocidade subindo de 36 para 49 pontos.</p>
 </section>
 <section id="limitações-e-próximos-passos" class="level2">
 <h2 class="anchored" data-anchor-id="limitações-e-próximos-passos">Limitações e próximos passos</h2>
 <ul>
 <li>A rede do INMET é pequena para um estado com o relevo do Espírito Santo. Incorporar estimativas de chuva por satélite e outras redes é o caminho natural.</li>
-<li>A validação cruzada dos métodos de preenchimento de falhas está em andamento.</li>
+<li>Machine learning tem espaço com informação que os métodos clássicos não usam, como chuva estimada por satélite e reanálise.</li>
+<li>A análise do El Niño será refeita com a primavera de 2026, em pleno El Niño muito forte, quando dezembro for publicado.</li>
 <li>A atualização automática depende do acesso à API do INMET.</li>
 </ul>
 <p><a href="../../pt/index.html#projetos">Voltar aos projetos</a></p>
@@ -252,11 +279,8 @@ municípios, em 10 micro e 4 macrorregiões
 
 </main> <!-- /main -->
 <footer class="rodape">
-
   <p>Renan Ricardo Silva, Vitória (ES). Site feito com <a href="https://quarto.org">Quarto</a>; <a href="https://github.com/renanricardosilva/renanricardosilva.github.io">código no GitHub</a>.</p>
-
 </footer>
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
