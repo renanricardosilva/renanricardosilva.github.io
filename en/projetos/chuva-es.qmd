@@ -1,0 +1,106 @@
+---
+pagetitle: "Rainfall in Espírito Santo, case study"
+description: "A PostGIS database, pipeline, dashboard and maps with 20 years of rainfall from INMET stations in Espírito Santo, Brazil, plus El Niño and machine learning analyses."
+---
+
+::: {.cabecalho-caso .chuva}
+# Rainfall in Espírito Santo
+
+[An environmental database for the state, starting with rainfall: 20 years of hourly INMET measurements organised by municipality, micro-region and macro-region, a dashboard that compares each year with the local climatology, QGIS maps, and analyses of how rainfall relates to El Niño and La Niña.]{.resumo}
+
+[[Repository on GitHub](https://github.com/renanricardosilva/chuva-es)]{.links}
+:::
+
+::: {.ficha}
+<dl><dt>3,594,480</dt><dd>hourly measurements in the database</dd></dl>
+<dl><dt>2006–2026</dt><dd>period covered, up to Nov 2026</dd></dl>
+<dl><dt>13</dt><dd>INMET automatic weather stations</dd></dl>
+<dl><dt>78</dt><dd>municipalities, in 10 micro-regions and 4 macro-regions</dd></dl>
+:::
+
+## The problem
+
+SEAMA, the state environmental department, needs quick answers to simple questions: is this year drier than normal in the north? Where has rainfall been below average in recent months? The data exist, but INMET, Brazil's National Institute of Meteorology, publishes them as yearly spreadsheets, one per station, with gaps, timestamps in UTC and no regional breakdown. Every question became a manual task in Excel.
+
+The project has two audiences. Managers use the data to make decisions about drought, extreme rainfall and climate change adaptation. Society, including researchers, journalists and the general public, gets open access to the historical series.
+
+## The data
+
+- **Historical data from INMET automatic weather stations**, from 2006 to November 2026, updated with every month published.
+- **The RONI and ONI indices from CPC/NOAA**, which measure El Niño and La Niña since 1950.
+- **The IBGE municipal boundaries (2025)**, from Brazil's national statistics institute.
+- **State Law 9,768/2011**, amended by Law 11,174/2020, which defines the state's planning micro-regions and macro-regions.
+
+## Architecture
+
+```{mermaid}
+flowchart LR
+  A[INMET spreadsheets<br/>by station and year] --> B[Python ETL<br/>cleaning and standardisation]
+  C[IBGE boundaries<br/>and state laws] --> D
+  B --> D[(PostgreSQL + PostGIS<br/>star schema)]
+  D --> E[SQL views<br/>climatology and anomalies]
+  E --> F[Power BI dashboard]
+  D --> G[QGIS maps]
+  H[El Niño indices<br/>CPC/NOAA] --> D
+  E --> I[Notebooks<br/>El Niño and machine learning]
+```
+
+The `ambiental_es` database follows a star schema. The `f_medicao` fact table stores hourly measurements in UTC, with gaps recorded as nulls rather than zeros. The dimensions cover stations, variables, municipalities, micro-regions, macro-regions and data sources. The database was designed as the first module of an environmental database for Espírito Santo, ready to take temperature, air quality and other sources later.
+
+Six SQL views feed the dashboard: monthly rainfall, climatology by station and by region, anomalies, regional anomalies, and a quality check that compares each station with its neighbours. Other views compute daily rainfall, El Niño phases and the international ETCCDI/ClimDex extreme indices (wettest day, heavy rainfall days, longest dry spell). The heaviest bases are materialised: the regional anomaly view went from 21 s to 0.4 s.
+
+## Decisions that shaped the project
+
+Every major decision is recorded as an ADR (Architecture Decision Record) in the repository, with the alternatives that were rejected.
+
+- **Rainfall aggregated by calendar day.** Measurements arrive in UTC; summing by local day keeps night-time rain from landing on the wrong date.
+- **Climatology only with at least 5 valid years per station**, and years with fewer than 12 valid months flagged. With about 20 years of automatic data, the dashboard shows anomalies but does not claim trends, which would require 30 years or more.
+- **Maps by region, not an interpolated surface.** The network is sparse: the Central Sul macro-region has no operating station, and simple interpolation would ignore the mountain relief. The dashboard shows this gap instead of hiding it.
+- **Regional weighting to fill gaps.** In a cross-validation with 2,171 hidden months, it tied with IDW on error, but without the bias that made dry regions look wetter, which is the most dangerous error when monitoring drought.
+- **RONI, not ONI, to measure El Niño.** Since 2026, NOAA's official index discounts the warming of the whole tropical ocean; ONI is kept as a sensitivity test.
+- **Portal access instead of the API.** The INMET API requires a technical cooperation agreement. Automatic daily updates are on hold for that reason, and the historical series comes from the portal.
+
+::: {.callout-note appearance="simple"}
+## A validation example
+
+When the municipalities were dissolved into regions with `ST_Union`, the Metropolitana micro-region came out with 73 parts and a point more than 1,000 km off the coast: the Trindade and Martim Vaz islands, which belong to the city of Vitória. The view now clips them using an objective rule (only parts west of 39° W), and the total map area was checked against the official IBGE figure: 46,074.4 km².
+:::
+
+## The analyses
+
+### Rainfall and El Niño
+
+![Rainfall in each spring and summer in the state, coloured by El Niño phase](../../assets/projetos/chuva-es-enso-en.png){fig-alt="Bar chart of rainfall anomalies in Espírito Santo for each spring and summer from 2007 to 2026, coloured by El Niño and La Niña phase"}
+
+Springs and summers with El Niño tended to be **drier** in Espírito Santo, with fewer heavy rainfall days and longer dry spells: 45 of 50 correlations point that way, in almost every region. But with only 5 El Niño episodes per season in 20 years, no test survives correction for multiple testing, and part of the signal comes from the 2015/16 drought. The conclusion passed on to managers is the one the data support: **a warning sign, not a forecast**.
+
+### Machine learning for gap filling
+
+A gradient boosting model was tested against regional weighting, leaving a whole year out in each round to prevent data leakage. The result was a **tie** (56.5 versus 56.1 mm of error, with a 95% interval that includes zero). The classical method stays, because it does not lose, does not need retraining when the network changes and is easy to explain.
+
+::: {.callout-note appearance="simple"}
+## An example of rigour: the model that seemed to win
+
+In the first round, the model looked 5.4% better, with a confidence interval that excluded zero. Before celebrating, the baseline was checked against the known result, and it did not match: the test design was penalising the classical method. Once the design was fixed, the tie appeared. A new model only truly wins if the baseline is at its best.
+:::
+
+## Results
+
+- A reproducible database: a full load takes 4 to 5 minutes, and the rebuild recipe is documented and tested.
+- A Power BI dashboard with its first two pages ready: rainfall for a chosen year against the climatology, by location and region.
+- Three QGIS maps connected directly to PostGIS: the station network, average rainfall and the anomaly for a given year, parameterised by year.
+- Two analysis notebooks, on El Niño and La Niña and on machine learning for gap filling, with the decisions recorded in ADRs.
+- A [project handbook](https://github.com/renanricardosilva/chuva-es/tree/main/docs/apostila) (in Portuguese) that explains the concepts, standards and decisions, updated every sprint.
+
+## How the project was run
+
+I work in weekly sprints with a Kanban board, planning poker estimates, and issues and pull requests on GitHub, even as a one-person team. Every sprint ends with a review and a retrospective, and the database recipe is rebuilt from scratch and checked against the main database. Since Sprint 3, when planning poker started, the full sprint commitment has been delivered every time, with velocity rising from 36 to 49 points.
+
+## Limitations and next steps
+
+- The INMET network is small for a state with Espírito Santo's relief. Adding satellite rainfall estimates and other networks is the natural next step.
+- Machine learning has room to help with information the classical methods do not use, such as satellite rainfall estimates and reanalysis.
+- The El Niño analysis will be redone with the 2026 spring, in the middle of a very strong El Niño, once December is published.
+- Automatic updates depend on access to the INMET API.
+
+[Back to projects](../index.qmd#projects)
