@@ -1,0 +1,34 @@
+---
+pagetitle: "Air quality and health, project scope"
+description: "A project in progress that links air quality and respiratory hospital admissions in Greater Vitória, Brazil."
+---
+
+::: {.cabecalho-caso .ar}
+# Air quality and health
+
+[When air quality gets worse in Greater Vitória, do hospital admissions for respiratory diseases go up? This project builds the database to answer that question rigorously.]{.resumo}
+
+[[Repository on GitHub](https://github.com/renanricardosilva/ar-saude-es)]{.links}
+:::
+
+::: {.callout-note appearance="simple"}
+Project in progress. This page describes the scope and will be updated as each stage is completed.
+:::
+
+## The question
+
+Air pollution in Greater Vitória has long been a matter of public debate, especially settleable dust. Measurements have been taken for years, and so have hospital admission records from SUS, Brazil's public health system, but they are rarely analysed together with the care the question requires: lags between exposure and admission, seasonality, the effect of weather and differences between municipalities.
+
+## Scope
+
+- **Air quality data** from the networks run by IEMA, the state environmental agency: the Automatic Air Quality Monitoring Network (RAMQAr) and the settleable particulate monitoring network, in both the official monthly and the automatic hourly versions.
+- **Health data** from SUS (DATASUS), with hospital admissions for respiratory diseases.
+- **Initial scope:** the municipalities of Greater Vitória.
+
+## Stages
+
+1. Data engineering: collection, standardisation and a relational database built to the same standard as [chuva-es](chuva-es.qmd).
+2. Exploratory analysis of the pollutant and admission series.
+3. Statistical modelling of the association between exposure and admissions, controlling for weather and seasonality.
+
+[Back to projects](../index.qmd#projects)

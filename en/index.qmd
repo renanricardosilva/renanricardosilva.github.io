@@ -23,46 +23,44 @@ Beyond work, I'm from São Paulo state, fell in love with Vitória, Espírito Sa
 
 ## Projects {#projects}
 
-Detailed case studies are in Portuguese for now.
-
 ::: {.projeto .chuva}
-[![](../assets/projetos/chuva-es.png){.capa fig-alt="Screenshot of the Espírito Santo rainfall dashboard"}](../pt/projetos/chuva-es.qmd)
+[![](../assets/projetos/chuva-es.png){.capa fig-alt="Screenshot of the Espírito Santo rainfall dashboard"}](projetos/chuva-es.qmd)
 
 [Evolving]{.situacao}
 
-### [Rainfall in Espírito Santo](../pt/projetos/chuva-es.qmd)
+### [Rainfall in Espírito Santo](projetos/chuva-es.qmd)
 
 A database, pipeline, dashboard and maps with 2006–2026 rainfall from INMET weather stations, by municipality, micro-region and macro-region, compared with each location's climatology, plus El Niño and machine learning analyses.
 
 [Python, PostgreSQL/PostGIS, QGIS, Power BI and scikit-learn]{.ferramentas}
 
-[[Case study (PT)](../pt/projetos/chuva-es.qmd) [Repository](https://github.com/renanricardosilva/chuva-es)]{.links}
+[[Case study](projetos/chuva-es.qmd) [Repository](https://github.com/renanricardosilva/chuva-es)]{.links}
 :::
 
 ::: {.projeto .floresta}
-[![](../assets/projetos/monitoramento-florestal.png){.capa fig-alt="Screenshot of the forest monitoring dashboard"}](../pt/projetos/monitoramento-florestal.qmd)
+[![](../assets/projetos/monitoramento-florestal.png){.capa fig-alt="Screenshot of the forest monitoring dashboard"}](projetos/monitoramento-florestal.qmd)
 
 [In use by the ES MAIS working group]{.situacao}
 
-### [Forest monitoring](../pt/projetos/monitoramento-florestal.qmd)
+### [Forest monitoring](projetos/monitoramento-florestal.qmd)
 
 A dashboard that follows satellite deforestation alerts from detection to the state's response: screening, field inspection, fines and embargoes, by municipality and region.
 
 [Python and Power BI, with data from SCCON (Brasil MAIS program) and Idaf]{.ferramentas}
 
-[[Case study (PT)](../pt/projetos/monitoramento-florestal.qmd) [Repository](https://github.com/renanricardosilva/monitoramento-florestal-es)]{.links}
+[[Case study](projetos/monitoramento-florestal.qmd) [Repository](https://github.com/renanricardosilva/monitoramento-florestal-es)]{.links}
 :::
 
 ::: {.projeto .ar}
 [In progress]{.situacao}
 
-### [Air quality and health](../pt/projetos/ar-saude-es.qmd)
+### [Air quality and health](projetos/ar-saude-es.qmd)
 
 Links air quality measurements from the state environmental agency (IEMA) with respiratory hospital admissions from Brazil's public health system (SUS) in Greater Vitória, starting with data engineering and moving on to statistical analysis.
 
 [Python and SQL, with IEMA and DATASUS data]{.ferramentas}
 
-[[Project scope (PT)](../pt/projetos/ar-saude-es.qmd) [Repository](https://github.com/renanricardosilva/ar-saude-es)]{.links}
+[[Project scope](projetos/ar-saude-es.qmd) [Repository](https://github.com/renanricardosilva/ar-saude-es)]{.links}
 :::
 
 ## Experience {#experience}
@@ -79,7 +77,7 @@ Links air quality measurements from the state environmental agency (IEMA) with r
 - Coordination of the Inter-institutional Working Group on Steel Slag, with representatives from government departments and agencies, the Public Prosecutor's Office and companies in the sector. The group's goal is to draft a new state policy on the subject.
 - Responsible for building an environmental database, along with pipelines and dashboards in Python, SQL and Power BI for each of these areas.
 
-[See all public-sector work, by area (in Portuguese)](../pt/gestao-publica.qmd)
+[See all public-sector work, by area](public-sector.qmd)
 :::
 
 ::: {.cargo}

@@ -1,0 +1,53 @@
+---
+title: "Public sector work"
+pagetitle: "Public sector work, Renan Ricardo Silva"
+body-classes: pagina-justificada
+description: "Work at the Environmental Management and Quality Division of SEAMA-ES, Brazil, 2023–2026, by area."
+---
+
+Since 2023, I have headed the Environmental Management and Quality Division at the Espírito Santo State Department of Environment and Water Resources (SEAMA-ES). The home page shows the highlights. Here is all the work from the 2023–2026 cycle, organised by area, with the context for each item.
+
+::: {.frente}
+### Satellite monitoring
+
+- **Accession to the Brasil MAIS Program.** I was responsible for Espírito Santo's accession to the program, run by the Ministry of Justice and Public Security and operated by the Federal Police. Through it, the state gained access to daily high-resolution satellite imagery of its entire territory.
+- **ES MAIS Platform.** Management of the contract with SCCON, the company that runs the platform that turns Brasil MAIS imagery into daily alerts of land cover change: deforestation, fires, construction in irregular areas and floods.
+- **ES MAIS working group.** Coordination of the working group that runs the program in the state, bringing together government departments, agencies, institutions and municipalities. For the group, I built the [forest monitoring dashboard](projetos/monitoramento-florestal.qmd), which tracks the state's response to the alerts.
+- Follow-up of CICC – Floresta.
+:::
+
+::: {.frente}
+### Air quality
+
+- **Decree 6.076-R/2025.** Coordination of the drafting of the decree that regulates the State Air Quality Policy.
+- **Settleable dust.** Deployment of the automatic settleable dust monitoring network in Greater Vitória.
+- **New State Air Quality Plan (PEQAr).** Start of work on the plan, including the preliminary technical study for its procurement.
+:::
+
+::: {.frente}
+### Steel industry waste
+
+- **Steel slag.** Coordination of the Inter-institutional Working Group on Steel Slag, with representatives from government departments and agencies, the Public Prosecutor's Office and companies in the sector, to draft a new state policy on the subject.
+:::
+
+::: {.frente}
+### Environmental data
+
+- **Espírito Santo environmental database.** Building an environmental database, with pipelines and dashboards in Python, SQL and Power BI for the areas above. The first module covers [rainfall](projetos/chuva-es.qmd).
+:::
+
+::: {.frente}
+### Water
+
+- Preliminary technical study and terms of reference for the purchase of an aquatic drone.
+- Management of financial support for the project Diagnosis of the Inland Waters of the State of Espírito Santo.
+- Follow-up of the Bathing Water Quality working group, on water quality at Vitória's beaches.
+:::
+
+::: {.frente}
+### Committees
+
+- Member of the Payment for Ecosystem Services (PES) working group and of the group restructuring Prevines.
+:::
+
+[Back to the home page](index.qmd#experience)

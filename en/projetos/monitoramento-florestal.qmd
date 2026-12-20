@@ -1,0 +1,55 @@
+---
+pagetitle: "Forest monitoring, case study"
+description: "A dashboard that follows satellite deforestation alerts in Espírito Santo, Brazil, from detection to the state's response."
+---
+
+::: {.cabecalho-caso .floresta}
+# Forest monitoring
+
+[A dashboard for the state working group to follow what happens to each deforestation alert detected by satellite: how many were screened and inspected, and how many led to fines or embargoes, by municipality and region.]{.resumo}
+
+[[Repository on GitHub](https://github.com/renanricardosilva/monitoramento-florestal-es)]{.links}
+:::
+
+## The problem
+
+Since September 2024, Espírito Santo has received deforestation alerts from the SCCON platform through the Brasil MAIS Program. The alerts are screened by the Forest Monitoring Centre (CMF) of Idaf, the state agricultural and forestry agency, set up in November 2024, and then go to field inspection. Each stage is recorded in a different source, and it was hard to answer the working group's central question with confidence: **is the state responding to the alerts, and how fast?**
+
+## Who uses it
+
+The ES MAIS working group, which brings together SEAMA, Idaf and other agencies. Its members are managers, not analysts: the dashboard avoids statistics that need explaining (such as the median) and favours simple counts, areas and percentages, with drill-down from municipality to micro-region and macro-region.
+
+## The metrics
+
+Before the first chart, I defined what to measure.
+
+- **Main metric:** the share of alerted area that received a state response within 90 days. The clock starts when the alert is published. I used 90 days as a reference period because there is no official deadline.
+- **Confirmation rate with two denominators:** confirmed alerts over alerts issued, and confirmed alerts over alerts inspected. Each answers a different question, and mixing them up distorts how the algorithm and the field teams are judged.
+- **False positives in a broad sense**, as agreed between the institutions: this includes algorithm errors (pasture read as forest) and areas whose vegetation signal changed for lawful reasons, such as eucalyptus harvesting or authorised clearing.
+- **Fines and embargoes counted by the date they were issued.** Linking each enforcement action to its original alert is the field teams' job, and the dashboard does not force that link.
+
+## The data
+
+- The full SCCON report, with every alert class published from February 2025 onwards.
+- Control spreadsheets from Idaf's Forest Monitoring Centre. Where Idaf corrected an alert's municipality after screening, Idaf's municipality prevails.
+- The funnel is cut at the date of the spreadsheet's last record, and the cut-off is shown on the dashboard.
+
+## What is public and what is not
+
+The repository and the public version of the dashboard follow disclosure rules set in advance:
+
+- only data aggregated by municipality, region and state, never the polygon of an alert;
+- no satellite imagery from the program, no data on specific inspections and no personal data;
+- very small counts in municipal breakdowns are suppressed, and ongoing statuses appear only by region or state;
+- credit to the sources: Brasil MAIS Program / RedeMAIS, SCCON and SEAMA.
+
+## Results
+
+The dashboard was presented to the ES MAIS working group on 24 November 2026 and was well received.
+
+## Next steps
+
+- Update it with Idaf's new spreadsheet and add other monitoring classes beyond forest.
+- Publish the dashboard on SEAMA's dashboard platform once SCCON and Idaf have given their authorisation.
+
+[Back to projects](../index.qmd#projects)
