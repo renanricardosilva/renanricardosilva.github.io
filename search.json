@@ -91,6 +91,76 @@
     "text": "Renan Ricardo Silva\n  \n    Projetos\n    Experiência\n    Formação\n    Cursos\n    Contato\n    English\n  \n\n\n\n\n\nDesde 2023, sou o gerente de Gestão e Qualidade Ambiental da Secretaria de Estado de Meio Ambiente e Recursos Hídricos do Espírito Santo (SEAMA-ES). A página inicial traz os destaques. Aqui estão todas as entregas do ciclo 2023–2026, organizadas por frente de trabalho, com o contexto de cada uma.\n\n\nMonitoramento por satélite\n\nAdesão ao Programa Brasil MAIS. Fui o responsável pela adesão do Espírito Santo ao programa, do Ministério da Justiça e Segurança Pública e operacionalizado pela Polícia Federal. Com ela, o estado passou a ter acesso a imagens diárias de satélites de alta resolução espacial de todo o território.\nPlataforma ES MAIS. Gestão do contrato com a SCCON, empresa responsável pela plataforma que transforma as imagens do Brasil MAIS em alertas diários de alteração da cobertura do solo: desmatamento, queimadas, construções em áreas irregulares e inundações.\nGT ES MAIS. Coordenação do grupo de trabalho que operacionaliza o programa no estado, reunindo órgãos de governo, autarquias, instituições e municípios. Para o grupo, construí o painel de monitoramento florestal, que acompanha a resposta do Estado aos alertas.\nAcompanhamento do CICC – Floresta.\n\n\n\nQualidade do ar\n\nDecreto 6.076-R/2025. Coordenação da redação do decreto que regulamenta a Política Estadual de Qualidade do Ar.\nPoeira sedimentável. Implantação da rede de monitoramento automático da poeira sedimentável na Grande Vitória.\nNovo Plano Estadual de Qualidade do Ar (PEQAr). Início da construção do plano, incluindo o estudo técnico preliminar da contratação.\n\n\n\nResíduos siderúrgicos\n\nEscórias siderúrgicas. Coordenação do Grupo de Trabalho Interinstitucional sobre Escórias Siderúrgicas, com representantes de órgãos e autarquias de governo, do Ministério Público e de empresas do setor, para elaborar uma nova política estadual para o tema.\n\n\n\nDados ambientais\n\nBanco de dados ambientais do Espírito Santo. Construção de um banco de dados ambientais, com pipelines e painéis em Python, SQL e Power BI para as frentes acima. O primeiro módulo é o de chuva.\n\n\n\nÁgua\n\nEstudo técnico preliminar e termo de referência para aquisição de drone aquático.\nGestão do apoio financeiro ao projeto Diagnóstico das Águas Interiores do Estado do Espírito Santo.\nAcompanhamento do GT Balneabilidade, sobre a qualidade da água das praias de Vitória.\n\n\n\nColegiados\n\nParticipação no GT de Pagamento por Serviços Ambientais (PSA) e no grupo de reestruturação do Prevines.\n\n\nVoltar à página inicial"
   },
   {
+    "objectID": "en/public-sector.html",
+    "href": "en/public-sector.html",
+    "title": "Public sector work",
+    "section": "",
+    "text": "Renan Ricardo Silva\n  \n    Projects\n    Experience\n    Education\n    Courses\n    Contact\n    Português\n  \n\n\n\n\n\nSince 2023, I have headed the Environmental Management and Quality Division at the Espírito Santo State Department of Environment and Water Resources (SEAMA-ES). The home page shows the highlights. Here is all the work from the 2023–2026 cycle, organised by area, with the context for each item.\n\nSatellite monitoring\n\nAccession to the Brasil MAIS Program. I was responsible for Espírito Santo’s accession to the program, run by the Ministry of Justice and Public Security and operated by the Federal Police. Through it, the state gained access to daily high-resolution satellite imagery of its entire territory.\nES MAIS Platform. Management of the contract with SCCON, the company that runs the platform that turns Brasil MAIS imagery into daily alerts of land cover change: deforestation, fires, construction in irregular areas and floods.\nES MAIS working group. Coordination of the working group that runs the program in the state, bringing together government departments, agencies, institutions and municipalities. For the group, I built the forest monitoring dashboard, which tracks the state’s response to the alerts.\nFollow-up of CICC – Floresta.\n\n\n\nAir quality\n\nDecree 6.076-R/2025. Coordination of the drafting of the decree that regulates the State Air Quality Policy.\nSettleable dust. Deployment of the automatic settleable dust monitoring network in Greater Vitória.\nNew State Air Quality Plan (PEQAr). Start of work on the plan, including the preliminary technical study for its procurement.\n\n\n\nSteel industry waste\n\nSteel slag. Coordination of the Inter-institutional Working Group on Steel Slag, with representatives from government departments and agencies, the Public Prosecutor’s Office and companies in the sector, to draft a new state policy on the subject.\n\n\n\nEnvironmental data\n\nEspírito Santo environmental database. Building an environmental database, with pipelines and dashboards in Python, SQL and Power BI for the areas above. The first module covers rainfall.\n\n\n\nWater\n\nPreliminary technical study and terms of reference for the purchase of an aquatic drone.\nManagement of financial support for the project Diagnosis of the Inland Waters of the State of Espírito Santo.\nFollow-up of the Bathing Water Quality working group, on water quality at Vitória’s beaches.\n\n\n\nCommittees\n\nMember of the Payment for Ecosystem Services (PES) working group and of the group restructuring Prevines.\n\n\nBack to the home page"
+  },
+  {
+    "objectID": "en/projetos/chuva-es.html",
+    "href": "en/projetos/chuva-es.html",
+    "title": "Rainfall in Espírito Santo",
+    "section": "",
+    "text": "Renan Ricardo Silva\n  \n    Projects\n    Experience\n    Education\n    Courses\n    Contact\n    Português"
+  },
+  {
+    "objectID": "en/projetos/chuva-es.html#the-problem",
+    "href": "en/projetos/chuva-es.html#the-problem",
+    "title": "Rainfall in Espírito Santo",
+    "section": "The problem",
+    "text": "The problem\nSEAMA, the state environmental department, needs quick answers to simple questions: is this year drier than normal in the north? Where has rainfall been below average in recent months? The data exist, but INMET, Brazil’s National Institute of Meteorology, publishes them as yearly spreadsheets, one per station, with gaps, timestamps in UTC and no regional breakdown. Every question became a manual task in Excel.\nThe project has two audiences. Managers use the data to make decisions about drought, extreme rainfall and climate change adaptation. Society, including researchers, journalists and the general public, gets open access to the historical series."
+  },
+  {
+    "objectID": "en/projetos/chuva-es.html#the-data",
+    "href": "en/projetos/chuva-es.html#the-data",
+    "title": "Rainfall in Espírito Santo",
+    "section": "The data",
+    "text": "The data\n\nHistorical data from INMET automatic weather stations, from 2006 to November 2026, updated with every month published.\nThe RONI and ONI indices from CPC/NOAA, which measure El Niño and La Niña since 1950.\nThe IBGE municipal boundaries (2025), from Brazil’s national statistics institute.\nState Law 9,768/2011, amended by Law 11,174/2020, which defines the state’s planning micro-regions and macro-regions."
+  },
+  {
+    "objectID": "en/projetos/chuva-es.html#architecture",
+    "href": "en/projetos/chuva-es.html#architecture",
+    "title": "Rainfall in Espírito Santo",
+    "section": "Architecture",
+    "text": "Architecture\n\n\n\n\n\n\nflowchart LR\n  A[INMET spreadsheets&lt;br/&gt;by station and year] --&gt; B[Python ETL&lt;br/&gt;cleaning and standardisation]\n  C[IBGE boundaries&lt;br/&gt;and state laws] --&gt; D\n  B --&gt; D[(PostgreSQL + PostGIS&lt;br/&gt;star schema)]\n  D --&gt; E[SQL views&lt;br/&gt;climatology and anomalies]\n  E --&gt; F[Power BI dashboard]\n  D --&gt; G[QGIS maps]\n  H[El Niño indices&lt;br/&gt;CPC/NOAA] --&gt; D\n  E --&gt; I[Notebooks&lt;br/&gt;El Niño and machine learning]\n\n\n\n\n\n\nThe ambiental_es database follows a star schema. The f_medicao fact table stores hourly measurements in UTC, with gaps recorded as nulls rather than zeros. The dimensions cover stations, variables, municipalities, micro-regions, macro-regions and data sources. The database was designed as the first module of an environmental database for Espírito Santo, ready to take temperature, air quality and other sources later.\nSix SQL views feed the dashboard: monthly rainfall, climatology by station and by region, anomalies, regional anomalies, and a quality check that compares each station with its neighbours. Other views compute daily rainfall, El Niño phases and the international ETCCDI/ClimDex extreme indices (wettest day, heavy rainfall days, longest dry spell). The heaviest bases are materialised: the regional anomaly view went from 21 s to 0.4 s."
+  },
+  {
+    "objectID": "en/projetos/chuva-es.html#decisions-that-shaped-the-project",
+    "href": "en/projetos/chuva-es.html#decisions-that-shaped-the-project",
+    "title": "Rainfall in Espírito Santo",
+    "section": "Decisions that shaped the project",
+    "text": "Decisions that shaped the project\nEvery major decision is recorded as an ADR (Architecture Decision Record) in the repository, with the alternatives that were rejected.\n\nRainfall aggregated by calendar day. Measurements arrive in UTC; summing by local day keeps night-time rain from landing on the wrong date.\nClimatology only with at least 5 valid years per station, and years with fewer than 12 valid months flagged. With about 20 years of automatic data, the dashboard shows anomalies but does not claim trends, which would require 30 years or more.\nMaps by region, not an interpolated surface. The network is sparse: the Central Sul macro-region has no operating station, and simple interpolation would ignore the mountain relief. The dashboard shows this gap instead of hiding it.\nRegional weighting to fill gaps. In a cross-validation with 2,171 hidden months, it tied with IDW on error, but without the bias that made dry regions look wetter, which is the most dangerous error when monitoring drought.\nRONI, not ONI, to measure El Niño. Since 2026, NOAA’s official index discounts the warming of the whole tropical ocean; ONI is kept as a sensitivity test.\nPortal access instead of the API. The INMET API requires a technical cooperation agreement. Automatic daily updates are on hold for that reason, and the historical series comes from the portal.\n\n\n\n\n\n\n\nNoteA validation example\n\n\n\nWhen the municipalities were dissolved into regions with ST_Union, the Metropolitana micro-region came out with 73 parts and a point more than 1,000 km off the coast: the Trindade and Martim Vaz islands, which belong to the city of Vitória. The view now clips them using an objective rule (only parts west of 39° W), and the total map area was checked against the official IBGE figure: 46,074.4 km²."
+  },
+  {
+    "objectID": "en/projetos/chuva-es.html#the-analyses",
+    "href": "en/projetos/chuva-es.html#the-analyses",
+    "title": "Rainfall in Espírito Santo",
+    "section": "The analyses",
+    "text": "The analyses\n\nRainfall and El Niño\n\n\n\nRainfall in each spring and summer in the state, coloured by El Niño phase\n\n\nSprings and summers with El Niño tended to be drier in Espírito Santo, with fewer heavy rainfall days and longer dry spells: 45 of 50 correlations point that way, in almost every region. But with only 5 El Niño episodes per season in 20 years, no test survives correction for multiple testing, and part of the signal comes from the 2015/16 drought. The conclusion passed on to managers is the one the data support: a warning sign, not a forecast.\n\n\nMachine learning for gap filling\nA gradient boosting model was tested against regional weighting, leaving a whole year out in each round to prevent data leakage. The result was a tie (56.5 versus 56.1 mm of error, with a 95% interval that includes zero). The classical method stays, because it does not lose, does not need retraining when the network changes and is easy to explain.\n\n\n\n\n\n\nNoteAn example of rigour: the model that seemed to win\n\n\n\nIn the first round, the model looked 5.4% better, with a confidence interval that excluded zero. Before celebrating, the baseline was checked against the known result, and it did not match: the test design was penalising the classical method. Once the design was fixed, the tie appeared. A new model only truly wins if the baseline is at its best."
+  },
+  {
+    "objectID": "en/projetos/chuva-es.html#results",
+    "href": "en/projetos/chuva-es.html#results",
+    "title": "Rainfall in Espírito Santo",
+    "section": "Results",
+    "text": "Results\n\nA reproducible database: a full load takes 4 to 5 minutes, and the rebuild recipe is documented and tested.\nA Power BI dashboard with its first two pages ready: rainfall for a chosen year against the climatology, by location and region.\nThree QGIS maps connected directly to PostGIS: the station network, average rainfall and the anomaly for a given year, parameterised by year.\nTwo analysis notebooks, on El Niño and La Niña and on machine learning for gap filling, with the decisions recorded in ADRs.\nA project handbook (in Portuguese) that explains the concepts, standards and decisions, updated every sprint."
+  },
+  {
+    "objectID": "en/projetos/chuva-es.html#how-the-project-was-run",
+    "href": "en/projetos/chuva-es.html#how-the-project-was-run",
+    "title": "Rainfall in Espírito Santo",
+    "section": "How the project was run",
+    "text": "How the project was run\nI work in weekly sprints with a Kanban board, planning poker estimates, and issues and pull requests on GitHub, even as a one-person team. Every sprint ends with a review and a retrospective, and the database recipe is rebuilt from scratch and checked against the main database. Since Sprint 3, when planning poker started, the full sprint commitment has been delivered every time, with velocity rising from 36 to 49 points."
+  },
+  {
+    "objectID": "en/projetos/chuva-es.html#limitations-and-next-steps",
+    "href": "en/projetos/chuva-es.html#limitations-and-next-steps",
+    "title": "Rainfall in Espírito Santo",
+    "section": "Limitations and next steps",
+    "text": "Limitations and next steps\n\nThe INMET network is small for a state with Espírito Santo’s relief. Adding satellite rainfall estimates and other networks is the natural next step.\nMachine learning has room to help with information the classical methods do not use, such as satellite rainfall estimates and reanalysis.\nThe El Niño analysis will be redone with the 2026 spring, in the middle of a very strong El Niño, once December is published.\nAutomatic updates depend on access to the INMET API.\n\nBack to projects"
+  },
+  {
     "objectID": "en/index.html",
     "href": "en/index.html",
     "title": "Renan Ricardo Silva",
@@ -102,14 +172,14 @@
     "href": "en/index.html#projects",
     "title": "Renan Ricardo Silva",
     "section": "Projects",
-    "text": "Projects\nDetailed case studies are in Portuguese for now.\n\n\nEvolving\n\nRainfall in Espírito Santo\nA database, pipeline, dashboard and maps with 2006–2026 rainfall from INMET weather stations, by municipality, micro-region and macro-region, compared with each location’s climatology, plus El Niño and machine learning analyses.\nPython, PostgreSQL/PostGIS, QGIS, Power BI and scikit-learn\nCase study (PT) Repository\n\n\n\n\nIn use by the ES MAIS working group\n\nForest monitoring\nA dashboard that follows satellite deforestation alerts from detection to the state’s response: screening, field inspection, fines and embargoes, by municipality and region.\nPython and Power BI, with data from SCCON (Brasil MAIS program) and Idaf\nCase study (PT) Repository\n\n\n\nIn progress\n\nAir quality and health\nLinks air quality measurements from the state environmental agency (IEMA) with respiratory hospital admissions from Brazil’s public health system (SUS) in Greater Vitória, starting with data engineering and moving on to statistical analysis.\nPython and SQL, with IEMA and DATASUS data\nProject scope (PT) Repository"
+    "text": "Projects\n\n\nEvolving\n\nRainfall in Espírito Santo\nA database, pipeline, dashboard and maps with 2006–2026 rainfall from INMET weather stations, by municipality, micro-region and macro-region, compared with each location’s climatology, plus El Niño and machine learning analyses.\nPython, PostgreSQL/PostGIS, QGIS, Power BI and scikit-learn\nCase study Repository\n\n\n\n\nIn use by the ES MAIS working group\n\nForest monitoring\nA dashboard that follows satellite deforestation alerts from detection to the state’s response: screening, field inspection, fines and embargoes, by municipality and region.\nPython and Power BI, with data from SCCON (Brasil MAIS program) and Idaf\nCase study Repository\n\n\n\nIn progress\n\nAir quality and health\nLinks air quality measurements from the state environmental agency (IEMA) with respiratory hospital admissions from Brazil’s public health system (SUS) in Greater Vitória, starting with data engineering and moving on to statistical analysis.\nPython and SQL, with IEMA and DATASUS data\nProject scope Repository"
   },
   {
     "objectID": "en/index.html#experience",
     "href": "en/index.html#experience",
     "title": "Renan Ricardo Silva",
     "section": "Experience",
-    "text": "Experience\n\nHead of Environmental Management and Quality\nEspírito Santo State Department of Environment and Water Resources (SEAMA-ES), Vitória, Brazil. 2023 to present.\n\nResponsible for the state’s accession to the Brasil MAIS Program, run by the Ministry of Justice and Public Security and operated by the Federal Police. Through it, the state gained access to daily high-resolution satellite imagery of its entire territory.\nManagement of the contract with the company that runs the ES MAIS Platform, through which the state receives daily alerts of land cover change caused by deforestation, fires, construction in irregular areas or floods. The alerts are generated from Brasil MAIS imagery.\nCoordination of the ES MAIS working group, which runs the Brasil MAIS Program in Espírito Santo with a wide range of government departments, agencies, institutions and municipalities.\nCoordination of the drafting of Decree 6.076-R/2025, which regulates the State Air Quality Policy, and deployment of the automatic settleable dust monitoring network in Greater Vitória.\nCoordination of the Inter-institutional Working Group on Steel Slag, with representatives from government departments and agencies, the Public Prosecutor’s Office and companies in the sector. The group’s goal is to draft a new state policy on the subject.\nResponsible for building an environmental database, along with pipelines and dashboards in Python, SQL and Power BI for each of these areas.\n\nSee all public-sector work, by area (in Portuguese)\n\n\nTrainee, Innovation Division\nEspírito Santo Research and Innovation Foundation (FAPES). May 2022 to June 2023.\nClimate change, process mapping and standardisation, and a dashboard on the foundation’s research funding.\n\n\nTraining Analyst\nACT Digital, for Mercedes-Benz, Campinas, Brazil. March 2021 to May 2022.\nManaged training for the truck and bus dealership network, with targets for each dealership and automated progress reports.\n\n\nGeoprocessing Intern\nEmbrapa (Brazilian Agricultural Research Corporation), Campinas, Brazil. August 2019 to March 2021.\nAmazon Fund project: ArcGIS maps of the Amazon region for the company’s scientific publications and assessment of soil erodibility."
+    "text": "Experience\n\nHead of Environmental Management and Quality\nEspírito Santo State Department of Environment and Water Resources (SEAMA-ES), Vitória, Brazil. 2023 to present.\n\nResponsible for the state’s accession to the Brasil MAIS Program, run by the Ministry of Justice and Public Security and operated by the Federal Police. Through it, the state gained access to daily high-resolution satellite imagery of its entire territory.\nManagement of the contract with the company that runs the ES MAIS Platform, through which the state receives daily alerts of land cover change caused by deforestation, fires, construction in irregular areas or floods. The alerts are generated from Brasil MAIS imagery.\nCoordination of the ES MAIS working group, which runs the Brasil MAIS Program in Espírito Santo with a wide range of government departments, agencies, institutions and municipalities.\nCoordination of the drafting of Decree 6.076-R/2025, which regulates the State Air Quality Policy, and deployment of the automatic settleable dust monitoring network in Greater Vitória.\nCoordination of the Inter-institutional Working Group on Steel Slag, with representatives from government departments and agencies, the Public Prosecutor’s Office and companies in the sector. The group’s goal is to draft a new state policy on the subject.\nResponsible for building an environmental database, along with pipelines and dashboards in Python, SQL and Power BI for each of these areas.\n\nSee all public-sector work, by area\n\n\nTrainee, Innovation Division\nEspírito Santo Research and Innovation Foundation (FAPES). May 2022 to June 2023.\nClimate change, process mapping and standardisation, and a dashboard on the foundation’s research funding.\n\n\nTraining Analyst\nACT Digital, for Mercedes-Benz, Campinas, Brazil. March 2021 to May 2022.\nManaged training for the truck and bus dealership network, with targets for each dealership and automated progress reports.\n\n\nGeoprocessing Intern\nEmbrapa (Brazilian Agricultural Research Corporation), Campinas, Brazil. August 2019 to March 2021.\nAmazon Fund project: ArcGIS maps of the Amazon region for the company’s scientific publications and assessment of soil erodibility."
   },
   {
     "objectID": "en/index.html#education",
@@ -131,6 +201,90 @@
     "title": "Renan Ricardo Silva",
     "section": "Contact",
     "text": "Contact\nOpen to data opportunities, remote or on-site.\n\n   Email\n   LinkedIn\n   GitHub"
+  },
+  {
+    "objectID": "en/projetos/ar-saude-es.html",
+    "href": "en/projetos/ar-saude-es.html",
+    "title": "Air quality and health",
+    "section": "",
+    "text": "Renan Ricardo Silva\n  \n    Projects\n    Experience\n    Education\n    Courses\n    Contact\n    Português"
+  },
+  {
+    "objectID": "en/projetos/ar-saude-es.html#the-question",
+    "href": "en/projetos/ar-saude-es.html#the-question",
+    "title": "Air quality and health",
+    "section": "The question",
+    "text": "The question\nAir pollution in Greater Vitória has long been a matter of public debate, especially settleable dust. Measurements have been taken for years, and so have hospital admission records from SUS, Brazil’s public health system, but they are rarely analysed together with the care the question requires: lags between exposure and admission, seasonality, the effect of weather and differences between municipalities."
+  },
+  {
+    "objectID": "en/projetos/ar-saude-es.html#scope",
+    "href": "en/projetos/ar-saude-es.html#scope",
+    "title": "Air quality and health",
+    "section": "Scope",
+    "text": "Scope\n\nAir quality data from the networks run by IEMA, the state environmental agency: the Automatic Air Quality Monitoring Network (RAMQAr) and the settleable particulate monitoring network, in both the official monthly and the automatic hourly versions.\nHealth data from SUS (DATASUS), with hospital admissions for respiratory diseases.\nInitial scope: the municipalities of Greater Vitória."
+  },
+  {
+    "objectID": "en/projetos/ar-saude-es.html#stages",
+    "href": "en/projetos/ar-saude-es.html#stages",
+    "title": "Air quality and health",
+    "section": "Stages",
+    "text": "Stages\n\nData engineering: collection, standardisation and a relational database built to the same standard as chuva-es.\nExploratory analysis of the pollutant and admission series.\nStatistical modelling of the association between exposure and admissions, controlling for weather and seasonality.\n\nBack to projects"
+  },
+  {
+    "objectID": "en/projetos/monitoramento-florestal.html",
+    "href": "en/projetos/monitoramento-florestal.html",
+    "title": "Forest monitoring",
+    "section": "",
+    "text": "Renan Ricardo Silva\n  \n    Projects\n    Experience\n    Education\n    Courses\n    Contact\n    Português"
+  },
+  {
+    "objectID": "en/projetos/monitoramento-florestal.html#the-problem",
+    "href": "en/projetos/monitoramento-florestal.html#the-problem",
+    "title": "Forest monitoring",
+    "section": "The problem",
+    "text": "The problem\nSince September 2024, Espírito Santo has received deforestation alerts from the SCCON platform through the Brasil MAIS Program. The alerts are screened by the Forest Monitoring Centre (CMF) of Idaf, the state agricultural and forestry agency, set up in November 2024, and then go to field inspection. Each stage is recorded in a different source, and it was hard to answer the working group’s central question with confidence: is the state responding to the alerts, and how fast?"
+  },
+  {
+    "objectID": "en/projetos/monitoramento-florestal.html#who-uses-it",
+    "href": "en/projetos/monitoramento-florestal.html#who-uses-it",
+    "title": "Forest monitoring",
+    "section": "Who uses it",
+    "text": "Who uses it\nThe ES MAIS working group, which brings together SEAMA, Idaf and other agencies. Its members are managers, not analysts: the dashboard avoids statistics that need explaining (such as the median) and favours simple counts, areas and percentages, with drill-down from municipality to micro-region and macro-region."
+  },
+  {
+    "objectID": "en/projetos/monitoramento-florestal.html#the-metrics",
+    "href": "en/projetos/monitoramento-florestal.html#the-metrics",
+    "title": "Forest monitoring",
+    "section": "The metrics",
+    "text": "The metrics\nBefore the first chart, I defined what to measure.\n\nMain metric: the share of alerted area that received a state response within 90 days. The clock starts when the alert is published. I used 90 days as a reference period because there is no official deadline.\nConfirmation rate with two denominators: confirmed alerts over alerts issued, and confirmed alerts over alerts inspected. Each answers a different question, and mixing them up distorts how the algorithm and the field teams are judged.\nFalse positives in a broad sense, as agreed between the institutions: this includes algorithm errors (pasture read as forest) and areas whose vegetation signal changed for lawful reasons, such as eucalyptus harvesting or authorised clearing.\nFines and embargoes counted by the date they were issued. Linking each enforcement action to its original alert is the field teams’ job, and the dashboard does not force that link."
+  },
+  {
+    "objectID": "en/projetos/monitoramento-florestal.html#the-data",
+    "href": "en/projetos/monitoramento-florestal.html#the-data",
+    "title": "Forest monitoring",
+    "section": "The data",
+    "text": "The data\n\nThe full SCCON report, with every alert class published from February 2025 onwards.\nControl spreadsheets from Idaf’s Forest Monitoring Centre. Where Idaf corrected an alert’s municipality after screening, Idaf’s municipality prevails.\nThe funnel is cut at the date of the spreadsheet’s last record, and the cut-off is shown on the dashboard."
+  },
+  {
+    "objectID": "en/projetos/monitoramento-florestal.html#what-is-public-and-what-is-not",
+    "href": "en/projetos/monitoramento-florestal.html#what-is-public-and-what-is-not",
+    "title": "Forest monitoring",
+    "section": "What is public and what is not",
+    "text": "What is public and what is not\nThe repository and the public version of the dashboard follow disclosure rules set in advance:\n\nonly data aggregated by municipality, region and state, never the polygon of an alert;\nno satellite imagery from the program, no data on specific inspections and no personal data;\nvery small counts in municipal breakdowns are suppressed, and ongoing statuses appear only by region or state;\ncredit to the sources: Brasil MAIS Program / RedeMAIS, SCCON and SEAMA."
+  },
+  {
+    "objectID": "en/projetos/monitoramento-florestal.html#results",
+    "href": "en/projetos/monitoramento-florestal.html#results",
+    "title": "Forest monitoring",
+    "section": "Results",
+    "text": "Results\nThe dashboard was presented to the ES MAIS working group on 24 November 2026 and was well received."
+  },
+  {
+    "objectID": "en/projetos/monitoramento-florestal.html#next-steps",
+    "href": "en/projetos/monitoramento-florestal.html#next-steps",
+    "title": "Forest monitoring",
+    "section": "Next steps",
+    "text": "Next steps\n\nUpdate it with Idaf’s new spreadsheet and add other monitoring classes beyond forest.\nPublish the dashboard on SEAMA’s dashboard platform once SCCON and Idaf have given their authorisation.\n\nBack to projects"
   },
   {
     "objectID": "index.html",
