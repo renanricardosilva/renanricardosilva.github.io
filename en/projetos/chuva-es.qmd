@@ -1,12 +1,12 @@
 ---
 pagetitle: "Rainfall in Espírito Santo, case study"
-description: "A PostGIS database, pipeline, dashboard and maps with 20 years of rainfall from INMET stations in Espírito Santo, Brazil, plus El Niño and machine learning analyses."
+description: "A PostGIS database, pipeline, dashboard and maps with 20 years of rainfall from INMET stations in Espírito Santo, Brazil, plus analyses of El Niño, storms and machine learning."
 ---
 
 ::: {.cabecalho-caso .chuva}
 # Rainfall in Espírito Santo
 
-[An environmental database for the state, starting with rainfall: 20 years of hourly INMET measurements organised by municipality, micro-region and macro-region, a dashboard that compares each year with the local climatology, QGIS maps, and analyses of how rainfall relates to El Niño and La Niña.]{.resumo}
+[An environmental database for the state, starting with rainfall: 20 years of hourly INMET measurements organised by municipality, micro-region and macro-region, a dashboard that compares each year with the local climatology, QGIS maps, and analyses of how rainfall relates to El Niño and La Niña and of when storms strike.]{.resumo}
 
 [[Repository on GitHub](https://github.com/renanricardosilva/chuva-es)]{.links}
 :::
@@ -74,6 +74,20 @@ When the municipalities were dissolved into regions with `ST_Union`, the Metropo
 
 Springs and summers with El Niño tended to be **drier** in Espírito Santo, with fewer heavy rainfall days and longer dry spells: 45 of 50 correlations point that way, in almost every region. But with only 5 El Niño episodes per season in 20 years, no test survives correction for multiple testing, and part of the signal comes from the 2015/16 drought. The conclusion passed on to managers is the one the data support: **a warning sign, not a forecast**.
 
+### Storms
+
+![Hours of intense rainfall by month and hour of day](../../assets/projetos/chuva-es-temporais-en.png){fig-alt="Heatmap of hours with 20 mm or more of rain in Espírito Santo, by month and hour of day, from 2006 to 2026: the lightest colours cluster from October to March, between 3 pm and 10 pm"}
+
+In the hourly data from the 13 stations, from 2006 to 2026, storms **keep to a calendar and a clock**:
+
+- **58% of the hours of intense rainfall** (20 mm or more, the threshold for an INMET yellow alert) fell between 3 pm and 10 pm. At 6 pm there are ten times as many of these hours as at 11 am.
+- **41% of the days with 50 mm or more** (the ETCCDI R50mm index) fell in November and December. The chance of such a day in December is 16 times that in July.
+- On a storm day, more than half the rain usually falls in **just 3 hours** (median of 56%), and **1% of days brought 22%** of all the rain measured.
+
+Only days on which the station recorded every hour are included, so that a station that stopped working does not count as a dry day. For managers, the result becomes a calendar and a clock: drainage and slope stabilisation ready by September, warnings issued before 3 pm, and alerts based on millimetres per hour, not just the daily total. The analysis also shows the limits of the network: on 21 January 2026, the INMET station in Linhares measured 128 mm in 24 hours, while the Civil Defence reported 301 mm in the municipality. And 20 years and 13 stations are not enough to say whether storms are becoming more frequent.
+
+[Interactive dashboard for this analysis](https://renanricardosilva.github.io/linkedin/chuva-intensa/) (in Portuguese)
+
 ### Machine learning for gap filling
 
 A gradient boosting model was tested against regional weighting, leaving a whole year out in each round to prevent data leakage. The result was a **tie** (56.5 versus 56.1 mm of error, with a 95% interval that includes zero). The classical method stays, because it does not lose, does not need retraining when the network changes and is easy to explain.
@@ -90,6 +104,7 @@ In the first round, the model looked 5.4% better, with a confidence interval tha
 - A Power BI dashboard with its first two pages ready: rainfall for a chosen year against the climatology, by location and region.
 - Three QGIS maps connected directly to PostGIS: the station network, average rainfall and the anomaly for a given year, parameterised by year.
 - Two analysis notebooks, on El Niño and La Niña and on machine learning for gap filling, with the decisions recorded in ADRs.
+- A storm analysis, published as an interactive dashboard, showing the months and hours when intense rainfall concentrates.
 - A [project handbook](https://github.com/renanricardosilva/chuva-es/tree/main/docs/apostila) (in Portuguese) that explains the concepts, standards and decisions, updated every sprint.
 
 ## How the project was run
