@@ -30,7 +30,7 @@ Beyond work, I'm from São Paulo state, fell in love with Vitória, Espírito Sa
 
 ### [Rainfall in Espírito Santo](projetos/chuva-es.qmd)
 
-A database, pipeline, dashboard and maps with 2006–2026 rainfall from INMET weather stations, by municipality, micro-region and macro-region, compared with each location's climatology, plus El Niño and machine learning analyses.
+A database, pipeline, dashboard and maps with 2006–2026 rainfall from INMET weather stations, by municipality, micro-region and macro-region, compared with each location's climatology, plus analyses of El Niño, storms and machine learning.
 
 [Python, PostgreSQL/PostGIS, QGIS, Power BI and scikit-learn]{.ferramentas}
 

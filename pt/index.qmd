@@ -30,7 +30,7 @@ Mas, para além do lado profissional, sou um paulista que se apaixonou por Vitó
 
 ### [Chuva no Espírito Santo](projetos/chuva-es.qmd)
 
-Banco de dados, pipeline, painel e mapas com a chuva de 2006 a 2026 nas estações do INMET, por município, microrregião e macrorregião, comparada com a climatologia de cada lugar, e análises do El Niño e de machine learning.
+Banco de dados, pipeline, painel e mapas com a chuva de 2006 a 2026 nas estações do INMET, por município, microrregião e macrorregião, comparada com a climatologia de cada lugar, e análises do El Niño, dos temporais e de machine learning.
 
 [Python, PostgreSQL/PostGIS, QGIS, Power BI e scikit-learn]{.ferramentas}
 

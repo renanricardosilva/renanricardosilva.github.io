@@ -1,12 +1,12 @@
 ---
 pagetitle: "Chuva no Espírito Santo, estudo de caso"
-description: "Banco PostGIS, pipeline, painel e mapas com 20 anos de chuva das estações do INMET no Espírito Santo, e análises do El Niño e de machine learning."
+description: "Banco PostGIS, pipeline, painel e mapas com 20 anos de chuva das estações do INMET no Espírito Santo, e análises do El Niño, dos temporais e de machine learning."
 ---
 
 ::: {.cabecalho-caso .chuva}
 # Chuva no Espírito Santo
 
-[Um banco de dados ambientais do estado, começando pela chuva: 20 anos de medições horárias do INMET organizadas por município, microrregião e macrorregião, um painel que compara cada ano com a climatologia do lugar, mapas no QGIS e análises da relação da chuva com o El Niño e a La Niña.]{.resumo}
+[Um banco de dados ambientais do estado, começando pela chuva: 20 anos de medições horárias do INMET organizadas por município, microrregião e macrorregião, um painel que compara cada ano com a climatologia do lugar, mapas no QGIS e análises da relação da chuva com o El Niño e a La Niña e de quando caem os temporais.]{.resumo}
 
 [[Repositório no GitHub](https://github.com/renanricardosilva/chuva-es) <!-- TODO: link do painel publicado quando a plataforma de painéis estiver no ar -->]{.links}
 :::
@@ -74,6 +74,20 @@ Ao dissolver os municípios em regiões com `ST_Union`, a microrregião Metropol
 
 As primaveras e os verões com El Niño tenderam a ser **mais secos** no Espírito Santo, com menos dias de chuva forte e veranicos mais longos: 45 de 50 correlações apontam nessa direção, em quase todas as regiões. Mas, com só 5 episódios de El Niño por estação do ano em 20 anos, nenhum teste passa na correção para múltiplos testes, e parte do sinal vem da seca de 2015/16. A conclusão comunicada à gestão é a que os dados sustentam: **um sinal de atenção, e não uma previsão**.
 
+### Os temporais
+
+![Horas de chuva intensa por mês e hora do dia](../../assets/projetos/chuva-es-temporais-pt.png){fig-alt="Mapa de calor das horas com 20 mm ou mais de chuva no Espírito Santo, por mês e hora do dia, de 2006 a 2026: as cores mais claras se concentram de outubro a março, entre 15h e 22h"}
+
+Nos dados horários das 13 estações, de 2006 a 2026, os temporais têm **mês e hora marcados**:
+
+- **58% das horas de chuva intensa** (20 mm ou mais, o limiar do alerta amarelo do INMET) caíram entre 15h e 22h. Às 18h, há dez vezes mais dessas horas do que às 11h.
+- **41% dos dias com 50 mm ou mais** (índice R50mm do ETCCDI) caíram em novembro e dezembro. A chance de um dia assim em dezembro é 16 vezes a de julho.
+- Num dia de temporal, mais da metade da chuva costuma cair em **só 3 horas** (mediana de 56%), e **1% dos dias trouxe 22%** de toda a chuva medida.
+
+Só entram os dias em que a estação registrou todas as horas, para que uma estação parada não vire um dia seco. Para a gestão, o resultado vira calendário e relógio: drenagem e contenção de encostas prontas até setembro, alertas antes das 15h e avisos por milímetros por hora, e não só pelo acumulado do dia. A análise também mostra o limite da rede: em 21/01/2026, a estação do INMET em Linhares mediu 128 mm em 24 horas, e a Defesa Civil informou 301 mm no município. E 20 anos e 13 pontos não bastam para dizer se os temporais estão ficando mais frequentes.
+
+[Painel interativo da análise](https://renanricardosilva.github.io/linkedin/chuva-intensa/)
+
 ### Machine learning no preenchimento de falhas
 
 Um modelo de *gradient boosting* foi testado contra a ponderação regional, deixando um ano inteiro de fora a cada rodada para não haver vazamento de dados. Resultado: **empate** (56,5 contra 56,1 mm de erro, com intervalo de 95% incluindo o zero). O método clássico continua, porque não perde, não precisa ser treinado de novo quando a rede muda e é fácil de explicar.
@@ -90,6 +104,7 @@ Na primeira rodada, o modelo pareceu 5,4% melhor, com intervalo de confiança fo
 - Painel em Power BI com as duas primeiras páginas prontas: chuva do ano escolhido contra a climatologia, por localidade e região.
 - Três mapas no QGIS conectados direto ao PostGIS: a rede de estações, a chuva média e a anomalia de um ano, parametrizada pelo ano.
 - Dois notebooks de análise, sobre o El Niño e a La Niña e sobre machine learning no preenchimento de falhas, com as decisões registradas em ADRs.
+- Uma análise dos temporais, publicada como painel interativo, que mostra em que meses e horas a chuva intensa se concentra.
 - Uma [apostila do projeto](https://github.com/renanricardosilva/chuva-es/tree/main/docs/apostila), que explica os conceitos, os padrões e as decisões, atualizada a cada sprint.
 
 <!-- TODO: quando houver, acrescente quem usou o painel e para quê (ex.: reunião, relatório, decisão). -->
