@@ -2,11 +2,11 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="A PostGIS database, pipeline, dashboard and maps with 20 years of rainfall from INMET stations in Espírito Santo, Brazil, plus El Niño and machine learning analyses.">
+<meta name="description" content="A PostGIS database, pipeline, dashboard and maps with 20 years of rainfall from INMET stations in Espírito Santo, Brazil, plus analyses of El Niño, storms and machine learning.">
 
 <title>Rainfall in Espírito Santo, case study – Renan Ricardo Silva</title>
 <style>
@@ -44,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-711c417b535ef04828c28103aa9031db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-e307b1c9f62aee69102f87015408e20d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -83,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <meta property="og:title" content="Rainfall in Espírito Santo, case study">
-<meta property="og:description" content="A PostGIS database, pipeline, dashboard and maps with 20 years of rainfall from INMET stations in Espírito Santo, Brazil, plus El Niño and machine learning analyses.">
+<meta property="og:description" content="A PostGIS database, pipeline, dashboard and maps with 20 years of rainfall from INMET stations in Espírito Santo, Brazil, plus analyses of El Niño, storms and machine learning.">
 <meta property="og:image" content="https://renanricardosilva.github.io/assets/og.png">
 <meta property="og:site_name" content="Renan Ricardo Silva">
 <meta property="og:image:height" content="630">
@@ -117,7 +117,7 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="rainfall-in-espírito-santo" class="level1 cabecalho-caso chuva">
 <h1>Rainfall in Espírito Santo</h1>
-<p><span class="resumo">An environmental database for the state, starting with rainfall: 20 years of hourly INMET measurements organised by municipality, micro-region and macro-region, a dashboard that compares each year with the local climatology, QGIS maps, and analyses of how rainfall relates to El Niño and La Niña.</span></p>
+<p><span class="resumo">An environmental database for the state, starting with rainfall: 20 years of hourly INMET measurements organised by municipality, micro-region and macro-region, a dashboard that compares each year with the local climatology, QGIS maps, and analyses of how rainfall relates to El Niño and La Niña and of when storms strike.</span></p>
 <p><span class="links"><a href="https://github.com/renanricardosilva/chuva-es">Repository on GitHub</a></span></p>
 </section>
 <div class="ficha">
@@ -231,6 +231,23 @@ municipalities, in 10 micro-regions and 4 macro-regions
 </div>
 <p>Springs and summers with El Niño tended to be <strong>drier</strong> in Espírito Santo, with fewer heavy rainfall days and longer dry spells: 45 of 50 correlations point that way, in almost every region. But with only 5 El Niño episodes per season in 20 years, no test survives correction for multiple testing, and part of the signal comes from the 2015/16 drought. The conclusion passed on to managers is the one the data support: <strong>a warning sign, not a forecast</strong>.</p>
 </section>
+<section id="storms" class="level3">
+<h3 class="anchored" data-anchor-id="storms">Storms</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../assets/projetos/chuva-es-temporais-en.png" class="img-fluid figure-img" alt="Heatmap of hours with 20 mm or more of rain in Espírito Santo, by month and hour of day, from 2006 to 2026: the lightest colours cluster from October to March, between 3 pm and 10 pm"></p>
+<figcaption>Hours of intense rainfall by month and hour of day</figcaption>
+</figure>
+</div>
+<p>In the hourly data from the 13 stations, from 2006 to 2026, storms <strong>keep to a calendar and a clock</strong>:</p>
+<ul>
+<li><strong>58% of the hours of intense rainfall</strong> (20 mm or more, the threshold for an INMET yellow alert) fell between 3 pm and 10 pm. At 6 pm there are ten times as many of these hours as at 11 am.</li>
+<li><strong>41% of the days with 50 mm or more</strong> (the ETCCDI R50mm index) fell in November and December. The chance of such a day in December is 16 times that in July.</li>
+<li>On a storm day, more than half the rain usually falls in <strong>just 3 hours</strong> (median of 56%), and <strong>1% of days brought 22%</strong> of all the rain measured.</li>
+</ul>
+<p>Only days on which the station recorded every hour are included, so that a station that stopped working does not count as a dry day. For managers, the result becomes a calendar and a clock: drainage and slope stabilisation ready by September, warnings issued before 3 pm, and alerts based on millimetres per hour, not just the daily total. The analysis also shows the limits of the network: on 21 January 2026, the INMET station in Linhares measured 128 mm in 24 hours, while the Civil Defence reported 301 mm in the municipality. And 20 years and 13 stations are not enough to say whether storms are becoming more frequent.</p>
+<p><a href="https://renanricardosilva.github.io/linkedin/chuva-intensa/">Interactive dashboard for this analysis</a> (in Portuguese)</p>
+</section>
 <section id="machine-learning-for-gap-filling" class="level3">
 <h3 class="anchored" data-anchor-id="machine-learning-for-gap-filling">Machine learning for gap filling</h3>
 <p>A gradient boosting model was tested against regional weighting, leaving a whole year out in each round to prevent data leakage. The result was a <strong>tie</strong> (56.5 versus 56.1 mm of error, with a 95% interval that includes zero). The classical method stays, because it does not lose, does not need retraining when the network changes and is easy to explain.</p>
@@ -256,6 +273,7 @@ municipalities, in 10 micro-regions and 4 macro-regions
 <li>A Power BI dashboard with its first two pages ready: rainfall for a chosen year against the climatology, by location and region.</li>
 <li>Three QGIS maps connected directly to PostGIS: the station network, average rainfall and the anomaly for a given year, parameterised by year.</li>
 <li>Two analysis notebooks, on El Niño and La Niña and on machine learning for gap filling, with the decisions recorded in ADRs.</li>
+<li>A storm analysis, published as an interactive dashboard, showing the months and hours when intense rainfall concentrates.</li>
 <li>A <a href="https://github.com/renanricardosilva/chuva-es/tree/main/docs/apostila">project handbook</a> (in Portuguese) that explains the concepts, standards and decisions, updated every sprint.</li>
 </ul>
 </section>

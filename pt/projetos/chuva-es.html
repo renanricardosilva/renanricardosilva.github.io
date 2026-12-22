@@ -2,11 +2,11 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt" xml:lang="pt"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Banco PostGIS, pipeline, painel e mapas com 20 anos de chuva das estações do INMET no Espírito Santo, e análises do El Niño e de machine learning.">
+<meta name="description" content="Banco PostGIS, pipeline, painel e mapas com 20 anos de chuva das estações do INMET no Espírito Santo, e análises do El Niño, dos temporais e de machine learning.">
 
 <title>Chuva no Espírito Santo, estudo de caso – Renan Ricardo Silva</title>
 <style>
@@ -44,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-711c417b535ef04828c28103aa9031db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-e307b1c9f62aee69102f87015408e20d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -83,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <meta property="og:title" content="Chuva no Espírito Santo, estudo de caso">
-<meta property="og:description" content="Banco PostGIS, pipeline, painel e mapas com 20 anos de chuva das estações do INMET no Espírito Santo, e análises do El Niño e de machine learning.">
+<meta property="og:description" content="Banco PostGIS, pipeline, painel e mapas com 20 anos de chuva das estações do INMET no Espírito Santo, e análises do El Niño, dos temporais e de machine learning.">
 <meta property="og:image" content="https://renanricardosilva.github.io/assets/og.png">
 <meta property="og:site_name" content="Renan Ricardo Silva">
 <meta property="og:image:height" content="630">
@@ -117,7 +117,7 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="chuva-no-espírito-santo" class="level1 cabecalho-caso chuva">
 <h1>Chuva no Espírito Santo</h1>
-<p><span class="resumo">Um banco de dados ambientais do estado, começando pela chuva: 20 anos de medições horárias do INMET organizadas por município, microrregião e macrorregião, um painel que compara cada ano com a climatologia do lugar, mapas no QGIS e análises da relação da chuva com o El Niño e a La Niña.</span></p>
+<p><span class="resumo">Um banco de dados ambientais do estado, começando pela chuva: 20 anos de medições horárias do INMET organizadas por município, microrregião e macrorregião, um painel que compara cada ano com a climatologia do lugar, mapas no QGIS e análises da relação da chuva com o El Niño e a La Niña e de quando caem os temporais.</span></p>
 <p><span class="links"><a href="https://github.com/renanricardosilva/chuva-es">Repositório no GitHub</a> <!-- TODO: link do painel publicado quando a plataforma de painéis estiver no ar --></span></p>
 </section>
 <div class="ficha">
@@ -231,6 +231,23 @@ municípios, em 10 micro e 4 macrorregiões
 </div>
 <p>As primaveras e os verões com El Niño tenderam a ser <strong>mais secos</strong> no Espírito Santo, com menos dias de chuva forte e veranicos mais longos: 45 de 50 correlações apontam nessa direção, em quase todas as regiões. Mas, com só 5 episódios de El Niño por estação do ano em 20 anos, nenhum teste passa na correção para múltiplos testes, e parte do sinal vem da seca de 2015/16. A conclusão comunicada à gestão é a que os dados sustentam: <strong>um sinal de atenção, e não uma previsão</strong>.</p>
 </section>
+<section id="os-temporais" class="level3">
+<h3 class="anchored" data-anchor-id="os-temporais">Os temporais</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../assets/projetos/chuva-es-temporais-pt.png" class="img-fluid figure-img" alt="Mapa de calor das horas com 20 mm ou mais de chuva no Espírito Santo, por mês e hora do dia, de 2006 a 2026: as cores mais claras se concentram de outubro a março, entre 15h e 22h"></p>
+<figcaption>Horas de chuva intensa por mês e hora do dia</figcaption>
+</figure>
+</div>
+<p>Nos dados horários das 13 estações, de 2006 a 2026, os temporais têm <strong>mês e hora marcados</strong>:</p>
+<ul>
+<li><strong>58% das horas de chuva intensa</strong> (20 mm ou mais, o limiar do alerta amarelo do INMET) caíram entre 15h e 22h. Às 18h, há dez vezes mais dessas horas do que às 11h.</li>
+<li><strong>41% dos dias com 50 mm ou mais</strong> (índice R50mm do ETCCDI) caíram em novembro e dezembro. A chance de um dia assim em dezembro é 16 vezes a de julho.</li>
+<li>Num dia de temporal, mais da metade da chuva costuma cair em <strong>só 3 horas</strong> (mediana de 56%), e <strong>1% dos dias trouxe 22%</strong> de toda a chuva medida.</li>
+</ul>
+<p>Só entram os dias em que a estação registrou todas as horas, para que uma estação parada não vire um dia seco. Para a gestão, o resultado vira calendário e relógio: drenagem e contenção de encostas prontas até setembro, alertas antes das 15h e avisos por milímetros por hora, e não só pelo acumulado do dia. A análise também mostra o limite da rede: em 21/01/2026, a estação do INMET em Linhares mediu 128 mm em 24 horas, e a Defesa Civil informou 301 mm no município. E 20 anos e 13 pontos não bastam para dizer se os temporais estão ficando mais frequentes.</p>
+<p><a href="https://renanricardosilva.github.io/linkedin/chuva-intensa/">Painel interativo da análise</a></p>
+</section>
 <section id="machine-learning-no-preenchimento-de-falhas" class="level3">
 <h3 class="anchored" data-anchor-id="machine-learning-no-preenchimento-de-falhas">Machine learning no preenchimento de falhas</h3>
 <p>Um modelo de <em>gradient boosting</em> foi testado contra a ponderação regional, deixando um ano inteiro de fora a cada rodada para não haver vazamento de dados. Resultado: <strong>empate</strong> (56,5 contra 56,1 mm de erro, com intervalo de 95% incluindo o zero). O método clássico continua, porque não perde, não precisa ser treinado de novo quando a rede muda e é fácil de explicar.</p>
@@ -256,6 +273,7 @@ municípios, em 10 micro e 4 macrorregiões
 <li>Painel em Power BI com as duas primeiras páginas prontas: chuva do ano escolhido contra a climatologia, por localidade e região.</li>
 <li>Três mapas no QGIS conectados direto ao PostGIS: a rede de estações, a chuva média e a anomalia de um ano, parametrizada pelo ano.</li>
 <li>Dois notebooks de análise, sobre o El Niño e a La Niña e sobre machine learning no preenchimento de falhas, com as decisões registradas em ADRs.</li>
+<li>Uma análise dos temporais, publicada como painel interativo, que mostra em que meses e horas a chuva intensa se concentra.</li>
 <li>Uma <a href="https://github.com/renanricardosilva/chuva-es/tree/main/docs/apostila">apostila do projeto</a>, que explica os conceitos, os padrões e as decisões, atualizada a cada sprint.</li>
 </ul>
 <!-- TODO: quando houver, acrescente quem usou o painel e para quê (ex.: reunião, relatório, decisão). -->
