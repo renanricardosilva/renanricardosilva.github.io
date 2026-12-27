@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="A PostGIS database, pipeline, dashboard and maps with 20 years of rainfall from INMET stations in Espírito Santo, Brazil, plus analyses of El Niño, storms and machine learning.">
+<meta name="description" content="A PostGIS database, pipeline, dashboard and maps with 20 years of rainfall from INMET stations in Espírito Santo, Brazil, a dbt final layer with tests and a data catalog, and analyses of El Niño, storms, climate patterns and machine learning.">
 
 <title>Rainfall in Espírito Santo, case study – Renan Ricardo Silva</title>
 <style>
@@ -83,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <meta property="og:title" content="Rainfall in Espírito Santo, case study">
-<meta property="og:description" content="A PostGIS database, pipeline, dashboard and maps with 20 years of rainfall from INMET stations in Espírito Santo, Brazil, plus analyses of El Niño, storms and machine learning.">
+<meta property="og:description" content="A PostGIS database, pipeline, dashboard and maps with 20 years of rainfall from INMET stations in Espírito Santo, Brazil, a dbt final layer with tests and a data catalog, and analyses of El Niño, storms, climate patterns and machine learning.">
 <meta property="og:image" content="https://renanricardosilva.github.io/assets/og.png">
 <meta property="og:site_name" content="Renan Ricardo Silva">
 <meta property="og:image:height" content="630">
@@ -118,7 +118,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="rainfall-in-espírito-santo" class="level1 cabecalho-caso chuva">
 <h1>Rainfall in Espírito Santo</h1>
 <p><span class="resumo">An environmental database for the state, starting with rainfall: 20 years of hourly INMET measurements organised by municipality, micro-region and macro-region, a dashboard that compares each year with the local climatology, QGIS maps, and analyses of how rainfall relates to El Niño and La Niña and of when storms strike.</span></p>
-<p><span class="links"><a href="https://github.com/renanricardosilva/chuva-es">Repository on GitHub</a></span></p>
+<p><span class="links"><a href="https://github.com/renanricardosilva/chuva-es">Repository on GitHub</a> <a href="https://renanricardosilva.github.io/chuva-es/">Data catalog</a> (in Portuguese)</span></p>
 </section>
 <div class="ficha">
 <dl>
@@ -180,19 +180,20 @@ municipalities, in 10 micro-regions and 4 macro-regions
   A[INMET spreadsheets&lt;br/&gt;by station and year] --&gt; B[Python ETL&lt;br/&gt;cleaning and standardisation]
   C[IBGE boundaries&lt;br/&gt;and state laws] --&gt; D
   B --&gt; D[(PostgreSQL + PostGIS&lt;br/&gt;star schema)]
-  D --&gt; E[SQL views&lt;br/&gt;climatology and anomalies]
+  D --&gt; E[dbt and SQL views&lt;br/&gt;rules, tests and contract]
   E --&gt; F[Power BI dashboard]
   D --&gt; G[QGIS maps]
   H[El Niño indices&lt;br/&gt;CPC/NOAA] --&gt; D
-  E --&gt; I[Notebooks&lt;br/&gt;El Niño and machine learning]
+  E --&gt; I[Notebooks&lt;br/&gt;El Niño, climograph and machine learning]
+  E --&gt; J[Published catalog&lt;br/&gt;dictionary and lineage]
 </pre>
 </div>
 <p></p></figure><p></p>
 </div>
 </div>
 </div>
-<p>The <code>ambiental_es</code> database follows a star schema. The <code>f_medicao</code> fact table stores hourly measurements in UTC, with gaps recorded as nulls rather than zeros. The dimensions cover stations, variables, municipalities, micro-regions, macro-regions and data sources. The database was designed as the first module of an environmental database for Espírito Santo, ready to take temperature, air quality and other sources later.</p>
-<p>Six SQL views feed the dashboard: monthly rainfall, climatology by station and by region, anomalies, regional anomalies, and a quality check that compares each station with its neighbours. Other views compute daily rainfall, El Niño phases and the international ETCCDI/ClimDex extreme indices (wettest day, heavy rainfall days, longest dry spell). The heaviest bases are materialised: the regional anomaly view went from 21 s to 0.4 s.</p>
+<p>The <code>ambiental_es</code> database follows a star schema. The <code>f_medicao</code> fact table stores hourly measurements in UTC, with gaps recorded as nulls rather than zeros. The dimensions cover stations, variables, municipalities, micro-regions, macro-regions and data sources. The database was designed as the first module of an environmental database for Espírito Santo, ready to take air quality and other sources later. Temperature is already in.</p>
+<p>The final layer is built with <strong>dbt</strong>: 23 models in three layers (<code>staging</code>, <code>intermediate</code> and <code>marts</code>) and 82 automated tests. The <code>marts</code> layer is the <strong>contract</strong>: six tables with a stable shape, which the dashboard reads and other products can read without fear of breaking. They hold monthly rainfall, climatology, anomalies and the climograph, with a quality check that compares each station with its neighbours. SQL views compute daily rainfall, El Niño phases and the international ETCCDI/ClimDex extreme indices (wettest day, heavy rainfall days, longest dry spell). The <a href="https://renanricardosilva.github.io/chuva-es/">catalog</a>, with the dictionary and lineage of every column, is published with each change.</p>
 </section>
 <section id="decisions-that-shaped-the-project" class="level2">
 <h2 class="anchored" data-anchor-id="decisions-that-shaped-the-project">Decisions that shaped the project</h2>
@@ -200,7 +201,8 @@ municipalities, in 10 micro-regions and 4 macro-regions
 <ul>
 <li><strong>Rainfall aggregated by calendar day.</strong> Measurements arrive in UTC; summing by local day keeps night-time rain from landing on the wrong date.</li>
 <li><strong>Climatology only with at least 5 valid years per station</strong>, and years with fewer than 12 valid months flagged. With about 20 years of automatic data, the dashboard shows anomalies but does not claim trends, which would require 30 years or more.</li>
-<li><strong>Maps by region, not an interpolated surface.</strong> The network is sparse: the Central Sul macro-region has no operating station, and simple interpolation would ignore the mountain relief. The dashboard shows this gap instead of hiding it.</li>
+<li><strong>Moving to dbt with parity checks.</strong> The old views and the new models ran side by side until a row-by-row comparison showed zero differences. Only then did the dashboard switch sources.</li>
+<li><strong>Maps by region, not an interpolated surface.</strong> The network is sparse: the Central Sul micro-region has no operating station, and simple interpolation would ignore the mountain relief. The dashboard shows this gap instead of hiding it.</li>
 <li><strong>Regional weighting to fill gaps.</strong> In a cross-validation with 2,171 hidden months, it tied with IDW on error, but without the bias that made dry regions look wetter, which is the most dangerous error when monitoring drought.</li>
 <li><strong>RONI, not ONI, to measure El Niño.</strong> Since 2026, NOAA’s official index discounts the warming of the whole tropical ocean; ONI is kept as a sensitivity test.</li>
 <li><strong>Portal access instead of the API.</strong> The INMET API requires a technical cooperation agreement. Automatic daily updates are on hold for that reason, and the historical series comes from the portal.</li>
@@ -216,6 +218,19 @@ municipalities, in 10 micro-regions and 4 macro-regions
 </div>
 <div class="callout-body-container callout-body">
 <p>When the municipalities were dissolved into regions with <code>ST_Union</code>, the Metropolitana micro-region came out with 73 parts and a point more than 1,000 km off the coast: the Trindade and Martim Vaz islands, which belong to the city of Vitória. The view now clips them using an objective rule (only parts west of 39° W), and the total map area was checked against the official IBGE figure: 46,074.4 km².</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A testing example: the alarm that rang too late
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>To check the tests, an absurd value (2,000 mm in one hour) was planted in a test database. The alarm rang, but too late: the final table had already been rebuilt with the error in it. The checks moved to the layer before it, where a failure stops the update. A test that has never failed has not proved anything yet.</p>
 </div>
 </div>
 </section>
@@ -248,6 +263,16 @@ municipalities, in 10 micro-regions and 4 macro-regions
 <p>Only days on which the station recorded every hour are included, so that a station that stopped working does not count as a dry day. For managers, the result becomes a calendar and a clock: drainage and slope stabilisation ready by September, warnings issued before 3 pm, and alerts based on millimetres per hour, not just the daily total. The analysis also shows the limits of the network: on 21 January 2026, the INMET station in Linhares measured 128 mm in 24 hours, while the Civil Defence reported 301 mm in the municipality. And 20 years and 13 stations are not enough to say whether storms are becoming more frequent.</p>
 <p><a href="https://renanricardosilva.github.io/linkedin/chuva-intensa/">Interactive dashboard for this analysis</a> (in Portuguese)</p>
 </section>
+<section id="rainfall-and-temperature-through-the-year" class="level3">
+<h3 class="anchored" data-anchor-id="rainfall-and-temperature-through-the-year">Rainfall and temperature through the year</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../assets/projetos/chuva-es-climograma-en.png" class="img-fluid figure-img" alt="Climograph of Espírito Santo and its four macro-regions: rain concentrates from October to March, average temperature ranges from 20.6 to 26.0 °C, and dry months fall between June and September"></p>
+<figcaption>Climograph of the state and its macro-regions</figcaption>
+</figure>
+</div>
+<p>The climograph uses linked scales (2 mm of rain equal 1 °C), so the line over the columns marks the <strong>dry months</strong>: four in Central, three in Norte, one in Sul and none in Metropolitana. Some sit right on the threshold: for the state, July counts as dry by only 0.3 mm. The chart also warns that the Metropolitana average, 24.2 °C in January, mixes the coast (26.4 °C) and the highlands (20.5 °C) and describes neither.</p>
+</section>
 <section id="machine-learning-for-gap-filling" class="level3">
 <h3 class="anchored" data-anchor-id="machine-learning-for-gap-filling">Machine learning for gap filling</h3>
 <p>A gradient boosting model was tested against regional weighting, leaving a whole year out in each round to prevent data leakage. The result was a <strong>tie</strong> (56.5 versus 56.1 mm of error, with a 95% interval that includes zero). The classical method stays, because it does not lose, does not need retraining when the network changes and is easy to explain.</p>
@@ -269,17 +294,18 @@ municipalities, in 10 micro-regions and 4 macro-regions
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
 <ul>
-<li>A reproducible database: a full load takes 4 to 5 minutes, and the rebuild recipe is documented and tested.</li>
+<li>A reproducible database: a full load takes 4 to 5 minutes, and the rebuild recipe is tested every sprint in a clean clone of the repository.</li>
+<li>A dbt final layer with quality tests, a record of every load and a catalog published by continuous integration.</li>
 <li>A Power BI dashboard with its first two pages ready: rainfall for a chosen year against the climatology, by location and region.</li>
 <li>Three QGIS maps connected directly to PostGIS: the station network, average rainfall and the anomaly for a given year, parameterised by year.</li>
-<li>Two analysis notebooks, on El Niño and La Niña and on machine learning for gap filling, with the decisions recorded in ADRs.</li>
+<li>Analysis notebooks on El Niño and La Niña, the climograph and machine learning for gap filling, with the decisions recorded in ADRs.</li>
 <li>A storm analysis, published as an interactive dashboard, showing the months and hours when intense rainfall concentrates.</li>
 <li>A <a href="https://github.com/renanricardosilva/chuva-es/tree/main/docs/apostila">project handbook</a> (in Portuguese) that explains the concepts, standards and decisions, updated every sprint.</li>
 </ul>
 </section>
 <section id="how-the-project-was-run" class="level2">
 <h2 class="anchored" data-anchor-id="how-the-project-was-run">How the project was run</h2>
-<p>I work in weekly sprints with a Kanban board, planning poker estimates, and issues and pull requests on GitHub, even as a one-person team. Every sprint ends with a review and a retrospective, and the database recipe is rebuilt from scratch and checked against the main database. Since Sprint 3, when planning poker started, the full sprint commitment has been delivered every time, with velocity rising from 36 to 49 points.</p>
+<p>I work in weekly sprints with a Kanban board, planning poker estimates, and issues and pull requests on GitHub, even as a one-person team. Every sprint ends with a review and a retrospective, and the database recipe is rebuilt from scratch and checked against the main database. Since Sprint 3, when planning poker started, the full sprint commitment has been delivered every time, at 34 to 49 points per sprint.</p>
 </section>
 <section id="limitations-and-next-steps" class="level2">
 <h2 class="anchored" data-anchor-id="limitations-and-next-steps">Limitations and next steps</h2>
