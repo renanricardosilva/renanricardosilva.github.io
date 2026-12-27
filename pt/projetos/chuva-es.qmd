@@ -1,6 +1,6 @@
 ---
 pagetitle: "Chuva no Espírito Santo, estudo de caso"
-description: "Banco PostGIS, pipeline, painel e mapas com 20 anos de chuva das estações do INMET no Espírito Santo, e análises do El Niño, dos temporais e de machine learning."
+description: "Banco PostGIS, pipeline, painel e mapas com 20 anos de chuva das estações do INMET no Espírito Santo, camada final em dbt com testes e catálogo, e análises do El Niño, dos temporais, do climograma e de machine learning."
 ---
 
 ::: {.cabecalho-caso .chuva}
@@ -8,7 +8,7 @@ description: "Banco PostGIS, pipeline, painel e mapas com 20 anos de chuva das e
 
 [Um banco de dados ambientais do estado, começando pela chuva: 20 anos de medições horárias do INMET organizadas por município, microrregião e macrorregião, um painel que compara cada ano com a climatologia do lugar, mapas no QGIS e análises da relação da chuva com o El Niño e a La Niña e de quando caem os temporais.]{.resumo}
 
-[[Repositório no GitHub](https://github.com/renanricardosilva/chuva-es) <!-- TODO: link do painel publicado quando a plataforma de painéis estiver no ar -->]{.links}
+[[Repositório no GitHub](https://github.com/renanricardosilva/chuva-es) [Catálogo de dados](https://renanricardosilva.github.io/chuva-es/) <!-- TODO: link do painel publicado quando a plataforma de painéis estiver no ar -->]{.links}
 :::
 
 ::: {.ficha}
@@ -38,16 +38,17 @@ flowchart LR
   A[Planilhas do INMET<br/>por estação e ano] --> B[ETL em Python<br/>limpeza e padronização]
   C[Malha do IBGE<br/>e leis estaduais] --> D
   B --> D[(PostgreSQL + PostGIS<br/>esquema estrela)]
-  D --> E[Views SQL<br/>climatologia e anomalias]
+  D --> E[dbt e views SQL<br/>regras, testes e contrato]
   E --> F[Painel Power BI]
   D --> G[Mapas no QGIS]
   H[Índices do El Niño<br/>CPC/NOAA] --> D
-  E --> I[Notebooks<br/>El Niño e machine learning]
+  E --> I[Notebooks<br/>El Niño, climograma e machine learning]
+  E --> J[Catálogo publicado<br/>dicionário e linhagem]
 ```
 
-O banco `ambiental_es` segue um esquema estrela. A tabela fato `f_medicao` guarda as medições horárias em UTC, com falhas registradas como nulas e não como zero. As dimensões cobrem estações, variáveis, municípios, micro e macrorregiões e fontes de dados. O banco foi pensado como o primeiro módulo de um banco de dados ambientais do Espírito Santo, para receber depois temperatura, qualidade do ar e outras fontes.
+O banco `ambiental_es` segue um esquema estrela. A tabela fato `f_medicao` guarda as medições horárias em UTC, com falhas registradas como nulas e não como zero. As dimensões cobrem estações, variáveis, municípios, micro e macrorregiões e fontes de dados. O banco foi pensado como o primeiro módulo de um banco de dados ambientais do Espírito Santo, para receber depois a qualidade do ar e outras fontes. A temperatura já entrou.
 
-Seis views SQL alimentam o painel: chuva mensal, climatologia por estação e por região, anomalias, anomalias regionais e um controle de qualidade que compara cada estação com as vizinhas. Outras views calculam a chuva diária, as fases do El Niño e os índices de extremos do padrão internacional ETCCDI/ClimDex (maior chuva em um dia, dias de chuva forte, maior sequência seca). As bases mais pesadas são materializadas: a anomalia regional caiu de 21 s para 0,4 s.
+A camada final é feita com o **dbt**: 23 modelos em três camadas (`staging`, `intermediate` e `marts`) e 82 testes automáticos. A `marts` é o **contrato**: seis tabelas de forma estável, que o painel lê e que outros produtos podem ler sem medo de quebrar. Elas trazem a chuva mensal, a climatologia, as anomalias e o climograma, com um controle de qualidade que compara cada estação com as vizinhas. Views SQL calculam a chuva diária, as fases do El Niño e os índices de extremos do padrão internacional ETCCDI/ClimDex (maior chuva em um dia, dias de chuva forte, maior sequência seca). O [catálogo](https://renanricardosilva.github.io/chuva-es/), com o dicionário e a linhagem de cada coluna, é publicado a cada mudança.
 
 ## Decisões que moldaram o projeto
 
@@ -55,7 +56,8 @@ Cada decisão importante está registrada como um ADR (*Architecture Decision Re
 
 - **Chuva agregada pelo dia civil.** A medição chega em UTC; somar pelo dia local evita que a chuva da noite caia no dia errado.
 - **Climatologia só com pelo menos 5 anos válidos por estação**, e anos com menos de 12 meses válidos sinalizados. Com cerca de 20 anos de dados automáticos, o painel mostra anomalias, mas não afirma tendências, que exigiriam 30 anos ou mais.
-- **Mapa por região, e não superfície interpolada.** A rede é esparsa: a macrorregião Central Sul não tem estação em operação, e uma interpolação simples ignoraria o relevo da serra. O painel mostra essa lacuna em vez de escondê-la.
+- **Migração para o dbt com paridade.** As views antigas e os modelos novos conviveram até a comparação dar zero diferença, linha a linha. Só então o painel mudou de fonte.
+- **Mapa por região, e não superfície interpolada.** A rede é esparsa: a microrregião Central Sul não tem estação em operação, e uma interpolação simples ignoraria o relevo da serra. O painel mostra essa lacuna em vez de escondê-la.
 - **Ponderação regional para preencher falhas.** Numa validação cruzada com 2.171 meses escondidos, ela empatou com o IDW no erro, mas sem o viés que deixava as regiões secas mais chuvosas, o erro mais perigoso para monitorar estiagem.
 - **RONI, e não ONI, para medir o El Niño.** Desde 2026, o índice oficial da NOAA desconta o aquecimento de todo o oceano tropical; o ONI ficou como teste de sensibilidade.
 - **Acesso pelo portal e não pela API.** A API do INMET exige um acordo de cooperação técnica. Por isso a atualização diária automática ficou suspensa, e o histórico vem do portal.
@@ -64,6 +66,12 @@ Cada decisão importante está registrada como um ADR (*Architecture Decision Re
 ## Um exemplo de validação
 
 Ao dissolver os municípios em regiões com `ST_Union`, a microrregião Metropolitana apareceu com 73 partes e um ponto a mais de 1.000 km da costa: as ilhas de Trindade e Martim Vaz, que pertencem a Vitória. O recorte na view ficou com critério objetivo (só partes a oeste de 39° W), e a área total do mapa foi conferida com a oficial do IBGE: 46.074,4 km².
+:::
+
+::: {.callout-note appearance="simple"}
+## Um exemplo de teste: o alarme que tocava tarde
+
+Para conferir os testes, um valor absurdo (2.000 mm em uma hora) foi plantado num banco de teste. O alarme tocou, mas tarde: a tabela final já tinha sido refeita com o erro. As verificações foram para a camada anterior, onde uma falha impede a atualização. Um teste que nunca falhou ainda não provou nada.
 :::
 
 ## As análises
@@ -88,6 +96,12 @@ Só entram os dias em que a estação registrou todas as horas, para que uma est
 
 [Painel interativo da análise](https://renanricardosilva.github.io/linkedin/chuva-intensa/)
 
+### Chuva e temperatura ao longo do ano
+
+![Climograma do estado e das macrorregiões](../../assets/projetos/chuva-es-climograma.png){fig-alt="Climograma do Espírito Santo e das quatro macrorregiões: a chuva se concentra de outubro a março, a temperatura média varia de 20,6 a 26,0 °C e os meses secos vão de junho a setembro"}
+
+O climograma usa escalas amarradas (2 mm de chuva valem 1 °C), e a linha sobre as colunas marca os **meses secos**: quatro na Central, três no Norte, um no Sul e nenhum na Metropolitana. Alguns estão em cima do limite: no estado, julho é seco por só 0,3 mm. O gráfico também avisa que a média da Metropolitana, de 24,2 °C em janeiro, junta o litoral (26,4 °C) e a serra (20,5 °C) e não descreve nenhum dos dois.
+
 ### Machine learning no preenchimento de falhas
 
 Um modelo de *gradient boosting* foi testado contra a ponderação regional, deixando um ano inteiro de fora a cada rodada para não haver vazamento de dados. Resultado: **empate** (56,5 contra 56,1 mm de erro, com intervalo de 95% incluindo o zero). O método clássico continua, porque não perde, não precisa ser treinado de novo quando a rede muda e é fácil de explicar.
@@ -100,10 +114,11 @@ Na primeira rodada, o modelo pareceu 5,4% melhor, com intervalo de confiança fo
 
 ## Resultado
 
-- Banco montado e reproduzível: a carga completa leva de 4 a 5 minutos, e a receita de reconstrução está documentada e testada.
+- Banco montado e reproduzível: a carga completa leva de 4 a 5 minutos, e a receita de reconstrução é testada a cada sprint, num clone limpo do repositório.
+- Camada final em dbt, com testes de qualidade, registro de cada carga e catálogo publicado por integração contínua.
 - Painel em Power BI com as duas primeiras páginas prontas: chuva do ano escolhido contra a climatologia, por localidade e região.
 - Três mapas no QGIS conectados direto ao PostGIS: a rede de estações, a chuva média e a anomalia de um ano, parametrizada pelo ano.
-- Dois notebooks de análise, sobre o El Niño e a La Niña e sobre machine learning no preenchimento de falhas, com as decisões registradas em ADRs.
+- Notebooks de análise, sobre o El Niño e a La Niña, o climograma e o machine learning no preenchimento de falhas, com as decisões registradas em ADRs.
 - Uma análise dos temporais, publicada como painel interativo, que mostra em que meses e horas a chuva intensa se concentra.
 - Uma [apostila do projeto](https://github.com/renanricardosilva/chuva-es/tree/main/docs/apostila), que explica os conceitos, os padrões e as decisões, atualizada a cada sprint.
 
@@ -111,7 +126,7 @@ Na primeira rodada, o modelo pareceu 5,4% melhor, com intervalo de confiança fo
 
 ## Como o projeto foi conduzido
 
-Trabalho em sprints semanais com quadro Kanban, estimativas por *planning poker*, issues e pull requests no GitHub, mesmo sendo uma equipe de uma pessoa. Cada sprint termina com revisão e retrospectiva, e a receita do banco é refeita do zero e conferida com o banco principal. Desde a Sprint 3, quando o *planning poker* começou, o compromisso foi entregue inteiro em todas as sprints, com a velocidade subindo de 36 para 49 pontos.
+Trabalho em sprints semanais com quadro Kanban, estimativas por *planning poker*, issues e pull requests no GitHub, mesmo sendo uma equipe de uma pessoa. Cada sprint termina com revisão e retrospectiva, e a receita do banco é refeita do zero e conferida com o banco principal. Desde a Sprint 3, quando o *planning poker* começou, o compromisso foi entregue inteiro em todas as sprints, com 34 a 49 pontos por sprint.
 
 ## Limitações e próximos passos
 
